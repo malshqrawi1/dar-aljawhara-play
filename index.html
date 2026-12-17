@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دار الجوهرة للأزياء</title><meta name="theme-color" content="#fff3fa">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#663b7c;--pink:#ffd4e9;--lavender:#e9dcff;--mint:#dff8ef;--sky:#e7f5ff;--cream:#fff8df}
+header h1{display:flex;align-items:center;gap:8px}
+header h1 span{background:linear-gradient(90deg,#d81b60,#8e24aa,#e91e63,#8e24aa);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleShimmer 5.5s linear infinite}
+.gem{width:40px;height:40px;flex:none;border-radius:13px;background:var(--lavender)}
+.tab[data-t=shoes]:not(.on){background:var(--mint)}
+.tab[data-t=hair]:not(.on){background:var(--sky)}
+body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;background:linear-gradient(135deg,#fff1f7 0%,#f2ebff 47%,#e8faff 100%);background-size:180% 180%;animation:bgShift 18s ease-in-out infinite;color:#3a2140;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#ffffffcc;backdrop-filter:blur(8px);box-shadow:0 2px 14px #c2185b18;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:26px;background:linear-gradient(90deg,#d81b60,#8e24aa);-webkit-background-clip:text;color:transparent}
+.stat{font-size:16px;margin-inline-start:14px;background:#fff;padding:5px 12px;border-radius:20px;box-shadow:0 2px 8px #0001}
+main{display:flex;gap:20px;padding:20px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.card{background:#fff;border-radius:22px;box-shadow:0 10px 34px #8e24aa1f;padding:16px}
+#stage{width:400px;max-width:95vw;text-align:center}
+#brief{background:linear-gradient(90deg,#fff0f6,#f5edff);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:15px;line-height:1.7}
+#brief .customer-request{margin:4px 0;color:var(--ink);font-weight:600}
+#brief b{color:#c2185b}
+svg.fig{width:100%;display:block;border-radius:16px}
+.hairg,.shoeg,.dressg{cursor:pointer}
+.hairg:hover,.shoeg:hover,.dressg:hover,.topg:hover,.accg:hover{filter:brightness(1.12) drop-shadow(0 0 6px #fff)}
+#hint{font-size:12px;color:#6f597c;margin:6px 0 0}
+#controls{width:520px;max-width:95vw}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;padding:10px;border:0;border-radius:14px;background:#f6efff;font-size:16px;cursor:pointer;font-family:inherit;color:#5a3d66;transition:.2s}
+.tab.on{background:linear-gradient(90deg,var(--pink),var(--lavender));color:#652d70;box-shadow:0 4px 14px #ab47bc55}
+#panel{max-height:62vh;overflow:auto;padding-inline-end:4px}
+.grp{margin-bottom:14px}
+.grp h3{margin:0 0 7px;font-size:15px;color:#7b1fa2;display:flex;justify-content:space-between}
+.grp h3 small{color:#765783;font-weight:normal}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:2px solid #eee0f3;background:#fff;border-radius:11px;padding:6px 10px;cursor:pointer;font-size:13.5px;font-family:inherit;color:#4a3052;transition:.15s}
+.opt:hover{border-color:#f48fb1;transform:translateY(-1px)}
+.opt.on{border-color:#d81b60;background:#fde4f0;font-weight:bold;color:#ad1457}
+.sw{width:30px;height:30px;padding:0;border-radius:50%;box-shadow:inset 0 -3px 6px #0002}
+.sw.on{outline:3px solid #d81b60;outline-offset:2px}
+.row{display:flex;gap:8px;margin-top:10px}
+button.main{flex:1;padding:13px;font-size:17px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--pink),var(--lavender));color:#652d70;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px #ab47bc44;transition:transform .15s,box-shadow .15s}
+#go{animation:invite 2.4s ease-in-out infinite}
+button.sec{padding:13px 16px;font-size:16px;border:0;border-radius:14px;background:#f6efff;color:#6a1b9a;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+#target{display:none;margin-bottom:10px;background:var(--cream);border:2px dashed #e9b457}
+#target p{margin:4px 0;font-size:14px}
+#target svg{max-width:200px;margin:auto}
+#overlay{position:fixed;inset:0;background:#2a103580;display:none;align-items:center;justify-content:center;z-index:9;backdrop-filter:blur(3px)}
+#res{max-height:calc(100dvh - 24px);overflow:auto;background:#fff;border-radius:24px;padding:22px;width:440px;max-width:92vw;text-align:center;animation:pop .35s}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.judge{display:flex;align-items:center;gap:12px;text-align:right;background:#faf5fc;border-radius:14px;padding:9px;margin:8px 0}
+.judge .face{font-size:38px}
+.judge .stars{color:#ffb300;font-size:21px;letter-spacing:2px}
+.judge small{color:#7a6a80}
+button:focus-visible{outline:3px solid #6a1b9a;outline-offset:3px}
+@media (max-width:480px){
+ header{flex-wrap:wrap;gap:8px;padding:10px 12px}
+ header h1{font-size:20px}
+ .stat{display:inline-block;font-size:13px;margin-inline-start:4px;padding:4px 8px}
+ main{padding:12px;gap:12px}
+ #stage,#controls{width:100%;max-width:100%}
+ #panel{max-height:50vh}
+ button.main,button.sec{font-size:14px}
+}
+main{position:relative;z-index:1}
+.floaters{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaters span{position:absolute;opacity:.45;animation:floaty 8s ease-in-out infinite;filter:drop-shadow(0 4px 6px #fff)}
+.floaters span:nth-child(1){top:12%;right:6%;font-size:22px;animation-duration:7s}
+.floaters span:nth-child(2){top:28%;left:4%;font-size:16px;animation-duration:9s;animation-delay:-2s}
+.floaters span:nth-child(3){bottom:18%;right:8%;font-size:20px;animation-duration:10s;animation-delay:-4s}
+.floaters span:nth-child(4){top:62%;left:7%;font-size:18px;animation-duration:8.5s;animation-delay:-1s}
+.floaters span:nth-child(5){top:8%;left:22%;font-size:14px;animation-duration:11s;animation-delay:-3s}
+.floaters span:nth-child(6){bottom:8%;left:30%;font-size:16px;animation-duration:9.5s;animation-delay:-5s}
+#login .floaters{position:absolute;z-index:0}
+#login .lbox{position:relative;z-index:1;animation:pop .45s both}
+.gem{animation:gemFloat 3.2s ease-in-out infinite}
+.glint{animation:glint 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+#stage{animation:cardIn .5s both}
+#controls{animation:cardIn .5s .08s both}
+#runway{position:relative;border-radius:18px;isolation:isolate}
+#runway::before{content:"";position:absolute;left:16%;right:16%;bottom:2px;height:22px;background:radial-gradient(ellipse,#fff 0%,transparent 72%);opacity:.7;pointer-events:none;z-index:0;animation:spot 3.2s ease-in-out infinite}
+#psvg{position:relative;z-index:1}
+#psvg svg.fig{cursor:pointer;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+#psvg .hairg{transform-box:view-box;transform-origin:50% 14%;animation:hairSway 5s ease-in-out infinite}
+#psvg .eyeg{transform-box:fill-box;transform-origin:center;animation:blink 4.8s ease-in-out infinite}
+#psvg .bgmotes{animation:moteTwinkle 2.8s ease-in-out infinite}
+#psvg .shadow{transform-box:fill-box;transform-origin:center;animation:shadowPulse 3.2s ease-in-out infinite}
+.mouth-smile{display:none}
+#psvg svg.fig.posing .mouth{display:none}
+#psvg svg.fig.posing .mouth-smile{display:block}
+#psvg svg.fig.posing .blush{opacity:1}
+#psvg svg.fig.swap{animation:outfitPop .55s ease}
+#psvg svg.fig.pose-sway{animation:poseSway 1.15s ease-in-out}
+#psvg svg.fig.pose-curtsy{animation:poseCurtsy 1.05s ease-in-out}
+#psvg svg.fig.pose-flash{animation:poseFlash .9s ease}
+#react{position:absolute;top:7%;left:50%;translate:-50% 0;background:#fff;color:#c2185b;font-weight:700;padding:4px 12px;border-radius:16px;box-shadow:0 6px 16px #8e24aa33;opacity:0;pointer-events:none;z-index:5;font-size:14px}
+#react.show{animation:reactPop 1.15s ease}
+#fx{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:4}
+.burst{position:absolute;width:7px;height:7px;border-radius:50%;margin:-3px 0 0 -3px;animation:burst .7s ease-out forwards}
+#poseBtn{margin-top:8px;width:100%;padding:9px 14px;font-size:15px}
+#brief.refresh{animation:slideIn .4s}
+#target.showin{animation:cardIn .4s}
+#panel.in{animation:fadeUp .28s}
+.grp{animation:fadeUp .32s both}
+.opt:hover,.tab:hover,button.main:hover,button.sec:hover,.hb:hover{transform:translateY(-2px)}
+.opt:active,.tab:active,button.main:active,button.sec:active,.hb:active{transform:translateY(1px) scale(.98)}
+.tab.on{animation:tabPop .32s}
+.stat.popstat{animation:popstat .45s}
+.judge{animation:judgeIn .4s both}
+.judge:nth-child(2){animation-delay:.05s}
+.judge:nth-child(3){animation-delay:.18s}
+.judge:nth-child(4){animation-delay:.31s}
+.judge .stars{animation:starPop .4s both}
+.judge:nth-child(2) .stars{animation-delay:.12s}
+.judge:nth-child(3) .stars{animation-delay:.28s}
+.judge:nth-child(4) .stars{animation-delay:.44s}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:8px;height:12px;border-radius:2px;animation:fall linear forwards}
+@keyframes bgShift{0%,100%{background-position:0% 20%}50%{background-position:100% 80%}}
+@keyframes titleShimmer{to{background-position:220% 0}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(10deg)}}
+@keyframes gemFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-4px) rotate(8deg)}}
+@keyframes glint{0%,100%{opacity:.3}45%{opacity:1}60%{opacity:.35}}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-5px) scale(1.012,.988)}}
+@keyframes hairSway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.2deg)}}
+@keyframes blink{0%,88%,100%{transform:scaleY(1)}93%,95%{transform:scaleY(.08)}}
+@keyframes moteTwinkle{0%,100%{opacity:.28}50%{opacity:.85}}
+@keyframes shadowPulse{0%,100%{transform:scale(1,1)}50%{transform:scale(.8,.65)}}
+@keyframes spot{0%,100%{transform:scaleX(1);opacity:.35}50%{transform:scaleX(.72);opacity:.75}}
+@keyframes outfitPop{0%{transform:scale(.94) translateY(6px);filter:brightness(1.45)}55%{transform:scale(1.045) translateY(-4px);filter:brightness(1.08)}100%{transform:none;filter:none}}
+@keyframes poseSway{0%{transform:translateX(0) rotate(0)}22%{transform:translateX(-16px) rotate(-4deg)}48%{transform:translateX(14px) rotate(3.5deg)}74%{transform:translateX(-8px) rotate(-2deg)}100%{transform:translateX(0) rotate(0)}}
+@keyframes poseCurtsy{0%{transform:translateY(0) scale(1)}38%{transform:translateY(12px) scale(1.03,.92) rotate(-3deg)}62%{transform:translateY(7px) scale(1.04,.95) rotate(2deg)}100%{transform:none}}
+@keyframes poseFlash{0%{transform:scale(1);filter:none}28%{transform:scale(1.07);filter:brightness(1.28) drop-shadow(0 0 14px #fff)}100%{transform:scale(1);filter:none}}
+@keyframes reactPop{0%{opacity:0;translate:-50% 8px}16%{opacity:1;translate:-50% 0}72%{opacity:1}100%{opacity:0;translate:-50% -12px}}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+@keyframes slideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tabPop{from{transform:scale(.92)}to{transform:scale(1)}}
+@keyframes popstat{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes invite{0%,100%{box-shadow:0 6px 18px #ab47bc44}50%{box-shadow:0 8px 26px #ab47bc99}}
+@keyframes judgeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes starPop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes fall{to{transform:translateY(105vh) rotate(640deg);opacity:.15}}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+.diff{display:inline-block;font-size:13px;padding:2px 10px;border-radius:12px;margin-inline-start:6px;color:#5a2d6e;font-weight:600}
+.miss{background:#fff0f5;border-radius:14px;padding:8px 12px;text-align:right;color:#8a1c4a}.miss ul{margin:6px 0;padding-inline-start:18px}.miss li{margin:3px 0}
+.sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;border:1px solid #0003}
+#acct{display:none;align-items:center;gap:6px;flex-wrap:wrap}.hb{border:0;background:#f6ecfb;color:#663b7c;border-radius:16px;padding:6px 11px;font:inherit;font-size:14px;cursor:pointer}.hb:hover{background:#ecdcf7}
+#login{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffe3f1,#efe4ff 50%,#e2f6ff)}
+.lbox{background:#fff;border-radius:26px;padding:26px;width:360px;max-width:92vw;box-shadow:0 14px 40px #8e24aa2a;text-align:center}.lbox h2{color:#8e24aa;margin:6px 0 14px}.gem.big{width:64px;height:64px}
+.lbox label{display:block;text-align:right;margin:10px 0;font-size:14px;color:#663b7c}.lbox input{display:block;width:100%;margin-top:4px;padding:10px;border:2px solid #ead8f5;border-radius:12px;font:inherit;font-size:16px}.lbox input:focus{outline:none;border-color:#c77dde}
+.ltabs{display:flex;gap:6px;background:#f6ecfb;border-radius:14px;padding:4px}.ltabs button{flex:1;border:0;background:none;padding:8px;border-radius:10px;font:inherit;cursor:pointer;color:#663b7c}.ltabs button.on{background:#fff;box-shadow:0 2px 6px #0001;font-weight:700}
+#lerr{color:#c2185b;min-height:1.2em;margin:4px 0;font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:10px 0}.gi{background:#faf5fc;border-radius:14px;padding:6px;font-size:12px}.gi svg{width:100%;height:150px}.gi button{border:0;border-radius:10px;padding:4px 7px;margin:2px;font:inherit;font-size:12px;cursor:pointer;background:#fff}
+#res.wide{width:720px}
+.stars .half{display:inline-block;width:.5em;overflow:hidden;vertical-align:bottom}
+</style>
+</head>
+<body>
+<div class="floaters" aria-hidden="true"><span>✦</span><span>✧</span><span>🌸</span><span>✨</span><span>💖</span><span>💎</span></div>
+<header>
+ <h1><svg class="gem" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 15 13 7h14l7 8-14 18Z" fill="#f6b2dc" stroke="#8754a4" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 15h28L20 33l-6-18 6-8 6 8-6 18" fill="#e1c7ff" stroke="#8754a4" stroke-width="1.2" stroke-linejoin="round"/><path class="glint" d="M30 3v8m-4-4h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>دار الجوهرة للأزياء</span></h1>
+ <div><span class="stat">المرحلة <b id="rnd">1</b></span><span class="stat">⭐ <b id="tot">0</b></span><span class="stat" id="snd" style="cursor:pointer">🔊</span></div>
+ <div id="acct"><span class="stat" id="who"></span><button class="hb" id="bSave">💾 حفظ التصميم</button><button class="hb" id="bMine">📁 تصاميمي</button><button class="hb" id="bShop">🛍️ المتجر</button><button class="hb" id="bOut">🚪 خروج</button></div>
+</header>
+<main>
+ <div id="stage" class="card">
+  <div id="brief"></div>
+  <div id="target" class="card"><p>👩 <b>الفستان الذي رسمته الزبونة:</b></p><div id="tsvg"></div><p>اصنعي نفس الإطلالة: الفستان والحذاء والتسريحة!</p></div>
+  <div id="runway">
+   <div id="psvg"></div>
+   <div id="react" aria-hidden="true"></div>
+   <div id="fx" aria-hidden="true"></div>
+  </div>
+  <p id="hint">💡 اضغطي الشعر أو الحذاء أو الفستان للتعديل، واضغطي العارضة لتتمايل</p>
+  <button type="button" class="sec" id="poseBtn">💃 حرّكي العارضة</button>
+ </div>
+ <div id="controls" class="card">
+  <div class="tabs">
+   <button class="tab on" data-t="dress">👗 الفستان</button>
+   <button class="tab" data-t="shoes">👠 الحذاء</button>
+   <button class="tab" data-t="top">👚 البلوزة</button>
+   <button class="tab" data-t="acc">👜 إكسسوارات</button>
+   <button class="tab" data-t="hair">💇‍♀️ الصالون</button>
+  </div>
+  <div id="panel"></div>
+  <div class="row"><button class="sec" id="rand">🎲 عشوائي</button><button class="main" id="go">✨ اعرضي الإطلالة على المقيّمات</button></div>
+ </div>
+</main>
+<div id="overlay"><div id="res"></div></div>
+<div id="login"><div class="floaters" aria-hidden="true"><span>✦</span><span>🌸</span><span>✨</span><span>💖</span><span>✧</span><span>💎</span></div><div class="lbox">
+ <svg class="gem big" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 15 13 7h14l7 8-14 18Z" fill="#f6b2dc" stroke="#8754a4" stroke-width="1.5"/><path d="M6 15h28L20 33l-6-18 6-8 6 8-6 18" fill="#e1c7ff" stroke="#8754a4" stroke-width="1.2"/></svg>
+ <h2>أهلًا بكِ في دار الجوهرة</h2>
+ <div class="ltabs"><button id="tIn" class="on">دخول</button><button id="tNew">حساب جديد</button></div>
+ <label id="fName">اسمكِ<input id="iName" maxlength="20" placeholder="مثال: ليان"></label>
+ <label>اسم المستخدم<input id="iUser" maxlength="16" autocomplete="username" placeholder="حروف أو أرقام"></label>
+ <label>الرقم السري (من 4 إلى 6 أرقام)<input id="iPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="••••"></label>
+ <p id="lerr"></p>
+ <button class="main" id="lGo" style="width:100%">دخول ✨</button>
+ <small>تُحفظ الحسابات والتصاميم على هذا الجهاز فقط</small>
+</div></div>
+
+<script>
+// ================== البيانات ==================
+// كل خيار: [المفتاح, الاسم, الوسوم]  — الوسوم تحدد المناسبات التي يناسبها
+const COLORS=[
+ ['#ffffff','أبيض',['bridal','summer','work','beach']],['#f8f0dc','عاجي',['bridal','formal']],['#1a1a1a','أسود',['formal','glam','work']],
+ ['#8d8d96','رمادي',['work','winter']],['#e3cfb0','بيج',['work','casual']],['#e53935','أحمر',['glam','party','winter']],
+ ['#7b1f2e','عنابي',['formal','winter']],['#ff7f6e','مرجاني',['summer','beach']],['#fb8c00','برتقالي',['summer','casual']],
+ ['#ffc8a8','خوخي',['summer','casual','bridal']],['#fdd835','أصفر',['summer','casual']],['#d4af37','ذهبي',['glam','formal','party']],
+ ['#a8e6cf','نعناعي',['summer','casual']],['#43a047','أخضر',['casual']],['#0f7a5c','زمردي',['formal','winter','glam']],
+ ['#7c8a3a','زيتي',['casual','work']],['#00897b','تركوازي غامق',['beach','party']],['#81d4fa','سماوي',['beach','summer']],
+ ['#1e56d6','أزرق ملكي',['party','formal']],['#1b2a4e','كحلي',['work','formal','winter']],['#c9b6e4','لافندر',['bridal','summer']],
+ ['#8e24aa','بنفسجي',['party','glam']],['#5e1a4f','برقوقي',['winter','formal']],['#f48fb1','وردي',['party','casual']],
+ ['#ff1f8e','فوشيا',['party','glam']],['#f6d6d6','وردي باهت',['bridal','party']],['#c0c4cc','فضي',['glam','winter','party']],
+ ['#6d4c41','بني',['casual','work']],['#c19a6b','جملي',['work','winter']],['#40e0d0','فيروزي',['beach','summer']],
+ ['#b71c1c','قرمزي',['glam','winter']],['#ffe4ec','زهري فاتح',['bridal','summer']]
+];
+const HAIRC=[['#1b1210','أسود'],['#3b2219','بني داكن'],['#6b3e26','بني'],['#9a6a3e','بني فاتح'],['#c8955c','عسلي'],['#e8c27a','أشقر'],['#f3e1a8','أشقر بلاتيني'],
+ ['#a0451e','أحمر نحاسي'],['#c0392b','أحمر'],['#7d1e3e','عنابي'],['#ff8fb8','وردي'],['#b388ff','بنفسجي فاتح'],['#6a1b9a','بنفسجي'],['#4fc3f7','أزرق فاتح'],
+ ['#1e56d6','أزرق'],['#26a69a','تركوازي'],['#8bc34a','أخضر'],['#cfd8dc','فضي'],['#ffffff','أبيض'],['#ff7043','برتقالي']];
+
+const OPT={
+ top:{t:'الجزء العلوي',tab:'dress',v:[['strapless','بدون أكتاف',['formal','glam','bridal','summer']],['spag','حمالات رفيعة',['summer','beach','party','casual']],['wide','حمالات عريضة',['casual','work','summer']],['long','أكمام طويلة',['winter','work','formal']],['puff','أكمام منفوخة',['party','casual','bridal']],['off','أكتاف مكشوفة',['glam','party','bridal','beach']],['halter','رقبة هالتر',['beach','glam','summer']],['one','كتف واحد',['glam','party','formal']],['vneck','ياقة V',['formal','party','work']],['high','ياقة عالية',['winter','work','formal']]]},
+ skirt:{t:'شكل التنورة',tab:'dress',v:[['aline','منسدلة A',['casual','work','party','bridal']],['ball','منفوشة ملكية',['bridal','formal']],['pencil','ضيقة (قلم)',['work','glam']],['mermaid','حورية البحر',['glam','formal','bridal']],['tulip','توليب',['party','work']],['tiered','طبقات كشكش',['casual','beach','summer']],['highlow','أمامي قصير',['party','beach','summer']],['pleated','بليسيه',['work','casual','winter']],['bubble','بالون',['party']],['skater','دائرية واسعة',['casual','party','summer']]]},
+ len:{t:'الطول',tab:'dress',v:[['mini','قصير جدًا',['party','beach','summer']],['short','قصير',['casual','summer','party']],['knee','للركبة',['work','casual','party']],['midi','ميدي',['work','winter','casual']],['ankle','للكاحل',['formal','winter','beach']],['floor','طويل للأرض',['formal','bridal','glam']]]},
+ fabric:{t:'القماش',tab:'dress',v:[['cotton','قطن',['casual','summer','beach']],['linen','كتان',['summer','beach','work']],['silk','حرير',['formal','bridal','glam']],['satin','ساتان',['formal','glam','party']],['lace','دانتيل',['bridal','formal']],['velvet','مخمل',['winter','glam']],['denim','جينز',['casual']],['chiffon','شيفون',['summer','bridal','beach']],['sequin','ترتر لامع',['glam','party']],['tulle','تول',['bridal','party']],['leather','جلد',['winter','party']],['brocade','بروكار مطرز',['formal','winter']]]},
+ color:{t:'لون الفستان',tab:'dress',color:1,v:COLORS},
+ print:{t:'النقشة',tab:'dress',v:[['none','سادة',['formal','bridal','glam','work']],['dots','منقّط صغير',['party','casual']],['bigdots','منقّط كبير',['party','summer']],['vstr','مخطط طولي',['work']],['hstr','مخطط عرضي',['beach','casual']],['plaid','كاروهات',['winter','work','casual']],['flowers','ورود',['summer','casual','bridal']],['hearts','قلوب',['party']],['stars','نجوم',['party','glam']],['zigzag','زجزاج',['casual']],['leopard','جلد نمر',['glam','party']],['waves','أمواج',['beach','summer']]]},
+ shoe:{t:'نوع الحذاء',tab:'shoes',v:[['pumps','كعب كلاسيكي',['work','formal']],['stiletto','كعب رفيع',['glam','formal','party']],['sneakers','رياضي',['casual']],['ankleboot','بوت قصير',['winter','casual']],['kneeboot','بوت طويل',['winter']],['sandals','صندل',['summer','beach']],['flats','باليرينا',['work','casual','bridal']],['platform','بلاتفورم',['party','glam']],['wedge','ويدج',['summer','beach']],['maryjane','ماري جين',['party','casual']],['loafers','لوفر',['work']],['bridal','كعب عروس لامع',['bridal','glam']]]},
+ shoeColor:{t:'لون الحذاء',tab:'shoes',color:1,v:COLORS},
+ hair:{t:'التسريحة',tab:'hair',v:[['straight','طويل ناعم',['formal','work','casual']],['wavy','طويل مموّج',['beach','glam','summer']],['bob','بوب',['work','casual']],['pixie','قصير جدًا',['casual','summer']],['pony','ذيل حصان',['casual','summer','work']],['highbun','كعكة عالية',['formal','bridal','work']],['lowbun','كعكة جانبية',['bridal','formal']],['sidebraid','ضفيرة جانبية',['bridal','casual','beach']],['twobraids','ضفيرتان',['casual','summer']],['afro','أفرو',['party','casual']],['curls','طويل كيرلي',['glam','party','bridal']],['bangs','غرة مستقيمة',['casual','party']],['halfup','نصف مرفوع',['bridal','party']],['spacebuns','كعكتان',['party','summer']],['curtain','غرة جانبية',['glam','casual','work']],['shortcurl','قصير كيرلي',['casual','summer']]]},
+ hairColor:{t:'لون الشعر',tab:'hair',color:1,v:HAIRC.map(c=>[c[0],c[1],[]])}
+};
+OPT.outfit={t:'نوع الإطلالة',tab:'dress',v:[['dress','فستان',['formal','bridal','glam','party']],['skirtset','بلوزة + تنورة',['work','casual','party','summer']],['pantset','بلوزة + بنطلون',['work','casual','winter']]]};
+OPT.top.show=s=>s.outfit=='dress';
+OPT.skirt.show=s=>s.outfit!='pantset';
+OPT.pants={t:'نوع البنطلون',tab:'dress',show:s=>s.outfit=='pantset',v:[['skinny','سكيني',['casual','party']],['straight','مستقيم',['work','casual']],['wide','واسع',['work','formal','glam']],['flare','شارلستون',['party','casual']],['palazzo','بالاتسو',['beach','summer','glam']],['jogger','جوقر',['casual']],['cargo','كارغو بجيوب',['casual']],['culotte','كلوت',['summer','work']],['bootcut','بوت كت',['casual','winter']],['paperbag','خصر مكشكش',['work','party']]]};
+OPT.blouse={t:'نوع البلوزة',tab:'top',show:s=>s.outfit!='dress',v:[['tee','تيشيرت',['casual','summer']],['shirt','قميص بياقة',['work','formal']],['crop','كروب توب',['party','summer','beach']],['tank','بدون أكمام',['summer','beach','casual']],['ruffle','بلوزة كشكش',['bridal','party','work']],['wrap','بلوزة لف',['work','formal','glam']],['sweater','بلوفر ياقة عالية',['winter','work','casual']],['offblouse','أكتاف مكشوفة',['party','beach','glam']],['peplum','ببلوم',['work','party']],['bow','بفيونكة',['work','formal']],['hoodie','هودي',['casual','winter']],['blazer','بليزر',['work','formal','winter']]]};
+OPT.topColor={t:'لون البلوزة',tab:'top',color:1,show:s=>s.outfit!='dress',v:COLORS};
+OPT.topFabric={t:'قماش البلوزة',tab:'top',show:s=>s.outfit!='dress',v:OPT.fabric.v};
+OPT.topPrint={t:'نقشة البلوزة',tab:'top',show:s=>s.outfit!='dress',v:OPT.print.v};
+OPT.color.t='لون الفستان / القطعة السفلية';
+const KEYS=['outfit','top','skirt','pants','len','fabric','color','print','blouse','topColor','topFabric','topPrint','shoe','shoeColor','hair','hairColor','bag','hat','hairAcc','neck','gloves','apron','accColor'];
+const shown=(k,s)=>!OPT[k].show||OPT[k].show(s);
+const eff=(k,s)=>s.outfit!='dress'&&k=='top'?'blouse':s.outfit=='pantset'&&k=='skirt'?'pants':k;
+const val=(k,v)=>OPT[k].v.find(o=>o[0]==v);
+let d={bag:'none',hat:'none',hairAcc:'none',neck:'none',gloves:'none',apron:'none',accColor:'#f48fb1',outfit:'dress',pants:'wide',blouse:'shirt',topColor:'#ffffff',topFabric:'silk',topPrint:'none',top:'spag',skirt:'aline',len:'knee',fabric:'satin',color:'#f48fb1',print:'stars',shoe:'maryjane',shoeColor:'#c9b6e4',hair:'wavy',hairColor:'#b388ff'};
+
+const THEMES=[
+ {n:'صباح العيد عند الجدّة 🌙',tags:['party','formal'],cols:['#f48fb1','#d4af37','#ffffff','#c9b6e4','#ffe4ec'],brief:'أنا لولوة. بروح لجدتي صباح العيد وأبي فستان عيد مع حذاء يناسبه، وحقيبة أحط فيها العيديات!'},
+ {n:'ليلة القرقيعان 🍬',tags:['party','casual'],cols:['#fdd835','#43a047','#e53935','#fb8c00','#ff1f8e'],brief:'أنا حصة. بلف على الجيران ليلة القرقيعان وأبي لبسًا احتفاليًا بألوان تتناسق مع كيس الحلوى.'},
+ {n:'حفلة تخرّج الروضة 🎓',tags:['formal','work'],cols:['#ffffff','#1b2a4e','#81d4fa','#f8f0dc'],brief:'أنا غلا. تخرجت من الروضة! أبي إطلالة حلوة تحت رداء التخرج، وتسريحة تناسب القبعة.'},
+ {n:'يوم التصوير المدرسي 📸',tags:['work','formal'],cols:['#ffffff','#1b2a4e','#81d4fa','#f48fb1'],brief:'أنا جوري. بكرة صورة المدرسة وأبي ياقة مرتبة وتسريحة حلوة تطلع زينة في الصورة.'},
+ {n:'اليوم الوطني 🇸🇦',tags:['party','casual'],cols:['#43a047','#0f7a5c','#ffffff'],brief:'أنا شهد. نحتفل باليوم الوطني وأبي تنسيقًا بالأخضر والأبيض مع إكسسوار بسيط.'},
+ {n:'أول عرض مسرحي 🎭',tags:['party','glam'],brief:'أنا تالا. عندي أول دور في المسرحية! دوري وردة أو قطة أو غيمة، صممي لي زيًا يناسب الشخصية.'},
+ {n:'حفلة استقبال مولود 👶',tags:['bridal','party'],cols:['#f6d6d6','#ffe4ec','#c9b6e4','#81d4fa','#ffffff','#f8f0dc'],brief:'أنا ريما. جانا أخ صغير! أبي إطلالة ناعمة وهادئة لصورة العائلة.'},
+ {n:'يوم المهن في المدرسة 👩‍🚀',tags:['work','casual'],brief:'أنا ميار. يوم المهن في المدرسة! اختاري لي مهنة مثل رسامة أو خبازة أو رائدة فضاء وصممي زيها.'},
+ {n:'قطف الفراولة في المزرعة 🍓',tags:['casual','summer'],cols:['#e53935','#f48fb1','#43a047','#ffffff'],brief:'أنا سلمى. بنقطف فراولة في المزرعة! أبي حذاء للمشي ونقشة تذكرني بالفراولة.'},
+ {n:'زيارة الأكواريوم 🐠',tags:['beach','summer'],cols:['#00897b','#40e0d0','#81d4fa','#1e56d6','#ff7f6e'],brief:'أنا لين. بزور الأكواريوم وأبي إطلالة بدرجات البحر مع لمسة مرجانية.'},
+ {n:'مسابقة تزيين الكب كيك 🧁',tags:['party','casual'],cols:['#f48fb1','#ffe4ec','#c9b6e4','#a8e6cf','#fdd835'],brief:'أنا نوف. داخلة مسابقة تزيين الكب كيك! أبي لبسًا ملونًا مثل المريلة، وتسريحة مرفوعة عشان الشعر ما يطيح.'},
+ {n:'رحلة تخييم ⛺',tags:['winter','casual'],cols:['#7c8a3a','#6d4c41','#c19a6b','#43a047','#e3cfb0'],brief:'أنا العنود. بنخيم في البر! أبي لبسًا بطبقات وحذاءً مناسبًا للمشي.'},
+ {n:'يوم التزلّج على الجليد ⛸️',tags:['winter'],cols:['#ffffff','#81d4fa','#c0c4cc','#1e56d6','#c9b6e4'],brief:'أنا دانة. أول مرة أتزلج على الجليد! أبي لبسًا دافئًا يشبه المعطف بألوان متناسقة.'},
+ {n:'مسابقة الطائرات الورقية 🪁',tags:['casual','summer'],cols:['#fdd835','#81d4fa','#e53935','#fb8c00'],brief:'أنا رهف. مسابقة الطائرات الورقية اليوم! أبي لبسًا سهل الحركة وتسريحة ما يخربها الهواء.'},
+ {n:'سوق الأطفال 🛍️',tags:['casual','party'],brief:'أنا جنى. عندي ركن في سوق الأطفال أبيع فيه أشياء حلوة، أبي إطلالة تشبه الأشياء اللي أبيعها!'},
+ {n:'زيارة مركز الفضاء 🚀',tags:['glam','casual'],cols:['#c0c4cc','#81d4fa','#1b2a4e'],brief:'أنا لمار. بزور مركز الفضاء! أبي إطلالة فضية وسماوية فيها نجوم أو كواكب صغيرة.'},
+ {n:'ورشة الرسم على الفخار 🏺',tags:['casual','work'],cols:['#c19a6b','#ff7f6e','#6d4c41','#e3cfb0','#00897b'],brief:'أنا وتين. داخلة ورشة رسم على الفخار، أبي لبسًا مريحًا بلون مثل الإناء اللي برسمه.'},
+ {n:'أول حصة باليه 🩰',tags:['bridal','party'],cols:['#f6d6d6','#ffe4ec','#f48fb1','#ffffff','#c9b6e4'],brief:'أنا ميرال. أول حصة باليه لي! نسقي التنورة مع حذاء الباليه وربطة الشعر.'},
+ {n:'حفلة شاي مع الأرانب 🐰',tags:['party','summer'],cols:['#ffffff','#f48fb1','#fb8c00','#a8e6cf','#ffe4ec'],brief:'أنا أرجوان. معزومة على حفلة شاي مع الأرانب! أبي نقشة زهور ولمسة لونها مثل الجزر.'},
+ {n:'عرض أزياء تحت البحر 🧜‍♀️',tags:['glam','beach'],cols:['#40e0d0','#00897b','#f8f0dc','#ffffff','#c9b6e4'],brief:'أنا لؤلؤة. عرض الأزياء اليوم تحت البحر! أبي تنورة متموجة ودرجات لؤلؤية.'},
+ {n:'زيارة مكتبة التنانين 🐉',tags:['glam','party'],brief:'أنا شموخ. بزور مكتبة التنانين! اختاري تنينًا صغيرًا وخلي إطلالتي بألوانه.'},
+ {n:'حفل في مملكة الغيوم ☁️',tags:['bridal','party'],cols:['#ffffff','#81d4fa','#f8f0dc'],brief:'أنا غيمة. معزومة على حفل في مملكة الغيوم! أبي تنورة منفوشة بالأبيض والسماوي.'},
+ {n:'رحلة إلى القمر 🌕',tags:['glam'],cols:['#c0c4cc','#1b2a4e','#f8f0dc','#fdd835'],brief:'أنا قمر. مسافرة للقمر! أبي حذاءً فضيًا ونقشة تشبه أطوار القمر.'},
+ {n:'مهرجان الفوانيس الطائرة 🏮',tags:['glam','party'],cols:['#ffc8a8','#d4af37','#fb8c00','#ff7f6e'],brief:'أنا نجد. بحضر مهرجان الفوانيس الطائرة، أبي درجات خوخي وذهبي تلمع مع ضوء الفوانيس.'},
+ {n:'حفلة تنكّر في قصر الحلوى 🍭',tags:['party'],cols:['#ff1f8e','#f48fb1','#a8e6cf','#fdd835','#c9b6e4','#6d4c41'],brief:'أنا حلا. حفلة تنكر في قصر الحلوى! اختاري حلوى وحولي ألوانها لإطلالتي.'},
+ {n:'يوم في مدينة الألعاب المصغّرة 🧸',tags:['casual','party'],brief:'أنا ديم. بقضي يومي في مدينة الألعاب المصغرة! أبي إطلالة تشبه دميتي المفضلة.'},
+ {n:'عرض جوهرة الشهر 💎',tags:['glam','formal'],cols:['#8e24aa','#5e1a4f','#0f7a5c','#e53935','#b71c1c'],brief:'أنا جوهرة. عرض جوهرة الشهر! اختاري جمشتًا أو زمردًا أو ياقوتًا ونسقي إطلالة بدرجاته.'},
+ {n:'تصوير غلاف مجلة الدار 📰',tags:['glam','formal'],brief:'أنا مجد. بتصور غلاف مجلة الدار! اختاري إطلالة تناسب الخلفية: حديقة أو سماء أو غرفة وردية.'},
+ {n:'عرض الأزياء الثنائي 👯‍♀️',tags:['party','glam'],brief:'أنا وصديقتي بنمشي على المنصة سوا! صممي إطلالة لي فيها تفصيلة نقدر نتشارك فيها.'},
+ {n:'حفل تتويج مصمّمة الدار 👑',tags:['glam','formal','bridal'],cols:['#d4af37','#8e24aa','#ffffff','#1a1a1a'],brief:'حفل تتويج مصممة الدار! أعيدي تنسيق إطلالة قديمة بلمسة جديدة قبل ما تعرض على المنصة.'}
+];
+let themeDeck=[];
+function nextTheme(){if(!themeDeck.length){themeDeck=THEMES.map((_,i)=>i).sort(()=>Math.random()-.5);if(theme&&THEMES[themeDeck[0]]===theme)themeDeck.push(themeDeck.shift());}return THEMES[themeDeck.shift()];}
+
+// ===== الإكسسوارات =====
+const NONE=['none','بدون',[]];
+OPT.bag={t:'الحقيبة',tab:'acc',v:[NONE,['handbag','حقيبة يد',['formal','work','party']],['clutch','كلاتش',['glam','formal']],['crossbody','حقيبة كتف',['casual']],['backpack','حقيبة ظهر',['casual','winter']],['eidi','كيس العيدية',['party']],['candy','كيس القرقيعان',['party']],['basket','سلة',['summer','casual']]]};
+OPT.hat={t:'القبعة',tab:'acc',v:[NONE,['grad','قبعة تخرج',['formal']],['straw','قبعة قش',['summer','beach']],['beanie','قبعة صوف',['winter']],['beret','بيريه',['casual','work']],['tiara','تاج',['glam','bridal']],['bunny','أذنا أرنب',['party']],['cat','أذنا قطة',['party']],['chef','قبعة طاهية',['work']],['party','قبعة حفلة',['party']],['flowercrown','تاج ورد',['bridal','summer']]]};
+OPT.hairAcc={t:'إكسسوار الشعر',tab:'acc',v:[NONE,['bow','فيونكة',['party','casual']],['ribbon','ربطة باليه',['bridal','party']],['headband','طوق',['work','casual']],['flower','مشبك وردة',['summer','bridal']],['pearls','مشابك لؤلؤ',['formal','bridal']],['stars','مشابك نجوم',['glam','party']]]};
+OPT.neck={t:'الرقبة',tab:'acc',v:[NONE,['pearls','عقد لؤلؤ',['formal','bridal']],['gold','سلسال ذهب',['glam','formal']],['scarf','وشاح',['winter','casual']],['gem','قلادة جوهرة',['glam']],['choker','تشوكر',['party','glam']]]};
+OPT.gloves={t:'القفازات',tab:'acc',v:[NONE,['winter','قفازات شتوية',['winter']],['lace','قفازات دانتيل',['bridal','formal']],['mittens','قفازات صوف',['winter']]]};
+OPT.apron={t:'المريلة',tab:'acc',v:[NONE,['art','مريلة رسم',['casual','work']],['baker','مريلة خبز',['work','casual']],['ruffle','مريلة كشكش',['party']]]};
+OPT.accColor={t:'لون الإكسسوارات',tab:'acc',color:1,v:COLORS};
+const ACCK=['bag','hat','hairAcc','neck','gloves','apron'];
+const NEEDS={'صباح العيد':['bag:eidi'],'ليلة القرقيعان':['bag:candy'],'حفلة تخرّج':['hat:grad'],'اليوم الوطني':['neck'],'قطف الفراولة':['hat:straw','bag:basket'],'مسابقة تزيين':['apron'],'رحلة تخييم':['bag:backpack'],'يوم التزلّج':['gloves','hat:beanie'],'ورشة الرسم':['apron:art'],'أول حصة باليه':['hairAcc:ribbon'],'حفلة شاي':['hat:bunny'],'عرض أزياء تحت البحر':['neck:pearls'],'زيارة مركز الفضاء':['hairAcc:stars'],'عرض جوهرة':['neck:gem'],'حفل تتويج':['hat:tiara'],'يوم المهن':['apron']};
+THEMES.forEach(t=>{for(const k in NEEDS)if(t.n.startsWith(k))t.need=NEEDS[k];});
+function needOk(n,s){const[slot,v]=n.split(':');return v?s[slot]==v:s[slot]!='none';}
+function needLabel(n){const[slot,v]=n.split(':');return v?val(slot,v)[1]:OPT[slot].t;}
+function accMatch(s,th){if(th.need)return th.need.every(n=>needOk(n,s));return ACCK.some(k=>s[k]!='none'&&val(k,s[k])[2].some(t=>th.tags.includes(t)));}
+function accSVG(s){
+ const c=s.accColor,dk=shade(c,-.35),hl=shade(c,.35),M='transform="translate(300 0) scale(-1 1)"';let o='';
+ const ap={art:1,baker:1,ruffle:1}[s.apron];
+ if(ap){
+  o+=`<path d="M136,124 L142,104 M164,124 L158,104" stroke="${dk}" stroke-width="2"/><path d="M134,124 L166,124 L167,152 Q180,165 178,242 L122,242 Q120,165 133,152Z" fill="${c}" stroke="${dk}"/><path d="M124,200 L118,206 M176,200 L182,206" stroke="${dk}" stroke-width="2"/>`;
+  if(s.apron=='art')o+=['#e53935','#1e56d6','#fdd835','#43a047'].map((k,i)=>`<circle cx="${134+i*10}" cy="${170+(i%2)*28}" r="${3+i%2*2}" fill="${k}" opacity=".85"/>`).join('');
+  if(s.apron=='baker')o+=`<rect x="138" y="196" width="24" height="18" rx="2" fill="${hl}" stroke="${dk}"/><path d="M150,196 V214" stroke="${dk}"/>`;
+  if(s.apron=='ruffle'){let p='M122,242';for(let x=122;x<178;x+=7)p+=' q3.5,7 7,0';o+=`<path d="${p}" fill="${hl}" stroke="${dk}"/><path d="M134,124 L166,124" stroke="${hl}" stroke-width="4" stroke-dasharray="3 2"/>`;}
+ }
+ switch(s.neck){
+  case'pearls':for(let i=0;i<=12;i++){const t=i/12,x=138+24*t,y=114+4*12*t*(1-t);o+=`<circle cx="${x}" cy="${y}" r="1.7" fill="#fbf6ee" stroke="#d8cfc0" stroke-width=".4"/>`;}break;
+  case'gold':o+=`<path d="M139,112 Q150,130 161,112" stroke="#d4af37" stroke-width="1.1" fill="none"/><circle cx="150" cy="122" r="2.5" fill="#d4af37"/>`;break;
+  case'scarf':o+=`<path d="M137,103 Q150,112 163,103 L164,115 Q150,123 136,115Z" fill="${c}" stroke="${dk}"/><path d="M155,114 L162,152 L152,154 L149,118Z" fill="${shade(c,-.1)}" stroke="${dk}"/>`;break;
+  case'gem':o+=`<path d="M139,112 Q150,128 161,112" stroke="#d4af37" stroke-width=".9" fill="none"/><path d="M150,123 l5,6 l-5,9 l-5,-9Z" fill="${c}" stroke="#fff" stroke-width=".8"/>`;break;
+  case'choker':o+=`<path d="M140,104 Q150,109 160,104" stroke="${c}" stroke-width="3" fill="none"/><circle cx="150" cy="107.5" r="1.8" fill="#d4af37"/>`;break;
+ }
+ const glove={winter:`<path d="M96,232 L109,232 L108,256 Q108,269 101,272 Q93,271 94,260 L95,232Z" fill="${c}"/><rect x="94.5" y="230" width="15" height="6" rx="2" fill="${hl}"/>`,
+  lace:`<path d="M99,205 L111,205 L108,256 Q108,269 101,272 Q93,271 94,260 L97,205Z" fill="${c}" opacity=".7"/><path d="M98,205 H111" stroke="${hl}" stroke-width="2" stroke-dasharray="2 1"/>`,
+  mittens:`<path d="M95,242 L109,242 Q112,268 101,273 Q90,270 94,256Z" fill="${c}"/><path d="M94,252 Q89,256 92,262" stroke="${c}" stroke-width="4" fill="none"/><path d="M95,244 H109" stroke="${hl}" stroke-width="3"/>`}[s.gloves];
+ if(glove)o+=`<g>${glove}</g><g ${M}>${glove}</g>`;
+ switch(s.bag){
+  case'handbag':o+=`<path d="M192,266 Q201,246 210,266" fill="none" stroke="${dk}" stroke-width="2.5"/><path d="M185,266 L217,266 L213,291 Q201,295 189,291Z" fill="${c}" stroke="${dk}"/><rect x="198" y="270" width="6" height="4" fill="#d4af37"/>`;break;
+  case'clutch':o+=`<rect x="188" y="253" width="28" height="15" rx="3" fill="${c}" stroke="${dk}"/><path d="M188,257 L202,263 L216,257" fill="none" stroke="${dk}"/><circle cx="202" cy="263" r="1.6" fill="#d4af37"/>`;break;
+  case'crossbody':o+=`<path d="M124,121 L180,220" stroke="${dk}" stroke-width="2.5"/><rect x="171" y="214" width="26" height="21" rx="4" fill="${c}" stroke="${dk}"/><path d="M171,222 H197" stroke="${dk}"/>`;break;
+  case'backpack':o+=`<path d="M129,119 Q126,150 131,184 M171,119 Q174,150 169,184" stroke="${c}" stroke-width="5.5" fill="none"/><path d="M129,119 Q126,150 131,184 M171,119 Q174,150 169,184" stroke="${dk}" stroke-width="1" fill="none" opacity=".6"/><rect x="127" y="160" width="7" height="5" fill="${dk}"/><rect x="166" y="160" width="7" height="5" fill="${dk}"/>`;break;
+  case'eidi':o+=`<path d="M201,262 V269" stroke="${dk}" stroke-width="1.5"/><path d="M193,270 Q201,264 209,270 Q215,287 201,291 Q187,287 193,270Z" fill="${c}" stroke="${dk}"/><path d="M193.5,271 Q201,276 208.5,271" stroke="#d4af37" stroke-width="2" fill="none"/><path d="M203,278 a5,5 0 1,1 -1,8 a4,4 0 1,0 1,-8Z" fill="#d4af37"/>`;break;
+  case'candy':o+=`<path d="M201,262 V269" stroke="${dk}" stroke-width="1.5"/><path d="M192,270 Q201,263 210,270 Q217,288 201,293 Q185,288 192,270Z" fill="${c}" stroke="${dk}"/>`+['#e53935','#fdd835','#43a047','#1e56d6','#ff1f8e'].map((k,i)=>`<circle cx="${194+i*3.5}" cy="${278+(i%2)*6}" r="2" fill="${k}"/>`).join('');break;
+  case'basket':o+=`<path d="M190,272 Q201,248 212,272" fill="none" stroke="#8d6e3f" stroke-width="2.5"/>`+[194,200,206].map(x=>`<circle cx="${x}" cy="271" r="3.4" fill="#e53935"/><path d="M${x-2},268 l2,-2 l2,2" stroke="#43a047" fill="none"/>`).join('')+`<path d="M186,272 L216,272 L212,291 L190,291Z" fill="#c8a165" stroke="#8d6e3f"/><path d="M188,278 H214 M189,284 H213 M195,272 L196,291 M201,272 V291 M207,272 L206,291" stroke="#8d6e3f" stroke-width=".7"/>`;break;
+ }
+ switch(s.hairAcc){
+  case'bow':o+=`<path d="M170,44 L158,35 L158,53Z M170,44 L182,35 L182,53Z" fill="${c}" stroke="${dk}"/><circle cx="170" cy="44" r="3" fill="${dk}"/>`;break;
+  case'ribbon':o+=`<path d="M150,30 L136,22 L136,38Z M150,30 L164,22 L164,38Z" fill="${c}" stroke="${dk}"/><path d="M148,32 L142,46 M152,32 L158,46" stroke="${c}" stroke-width="3"/><circle cx="150" cy="30" r="3" fill="${dk}"/>`;break;
+  case'headband':o+=`<path d="M124,56 Q124,28 150,27 Q176,28 176,56" fill="none" stroke="${c}" stroke-width="5"/><path d="M127,48 Q130,30 150,29" fill="none" stroke="${hl}" stroke-width="1.5"/>`;break;
+  case'flower':o+=[0,72,144,216,288].map(a=>`<circle cx="${128+5*Math.cos(a*Math.PI/180)}" cy="${48+5*Math.sin(a*Math.PI/180)}" r="3.6" fill="${c}"/>`).join('')+`<circle cx="128" cy="48" r="2.6" fill="#fdd835"/>`;break;
+  case'pearls':o+=[[171,40],[174,47],[176,54]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#fbf6ee" stroke="#cfc6b6" stroke-width=".5"/>`).join('');break;
+  case'stars':o+=[[128,44,4],[133,53,3],[172,40,4]].map(([x,y,r])=>`<path d="M${x},${y-r} L${x+r*.3},${y-r*.3} L${x+r},${y} L${x+r*.3},${y+r*.3} L${x},${y+r} L${x-r*.3},${y+r*.3} L${x-r},${y} L${x-r*.3},${y-r*.3}Z" fill="${c}" stroke="${dk}" stroke-width=".5"/>`).join('');break;
+ }
+ const band=`<path d="M124,58 Q124,30 150,29 Q176,30 176,58" fill="none" stroke="${c}" stroke-width="4"/>`;
+ switch(s.hat){
+  case'grad':o+=`<path d="M128,34 L128,46 Q150,54 172,46 L172,34Z" fill="${shade(c,-.15)}"/><path d="M150,20 L186,31 L150,42 L114,31Z" fill="${c}" stroke="${dk}"/><circle cx="150" cy="31" r="1.8" fill="#d4af37"/><path d="M150,31 L180,34 L181,52" stroke="#d4af37" stroke-width="1.5" fill="none"/><path d="M181,52 l-2,7 h4Z" fill="#d4af37"/>`;break;
+  case'straw':o+=`<path d="M126,44 Q126,18 150,16 Q174,18 174,44Z" fill="#e8c98a" stroke="#b8925a"/><ellipse cx="150" cy="45" rx="47" ry="9" fill="#e8c98a" stroke="#b8925a"/><path d="M126,38 Q150,42 174,38 L174,44 Q150,48 126,44Z" fill="${c}"/><path d="M110,46 Q150,52 190,46" stroke="#b8925a" stroke-width=".6" fill="none"/>`;break;
+  case'beanie':o+=`<path d="M123,52 Q121,20 150,18 Q179,20 177,52Z" fill="${c}"/>`+[132,140,148,156,164].map(x=>`<path d="M${x},24 L${x},48" stroke="${dk}" opacity=".35"/>`).join('')+`<rect x="121" y="45" width="58" height="11" rx="4" fill="${dk}"/><circle cx="150" cy="16" r="7" fill="${hl}"/>`;break;
+  case'beret':o+=`<ellipse cx="146" cy="35" rx="31" ry="11" fill="${c}" stroke="${dk}" transform="rotate(-10 146 35)"/><circle cx="148" cy="24" r="2" fill="${dk}"/>`;break;
+  case'tiara':o+=`<path d="M127,43 L133,30 L140,38 L150,22 L160,38 L167,30 L173,43 Q150,37 127,43Z" fill="#e3c04f" stroke="#a8862a"/><circle cx="150" cy="31" r="2.8" fill="${c}" stroke="#fff" stroke-width=".6"/><circle cx="133.5" cy="35" r="1.7" fill="${c}"/><circle cx="166.5" cy="35" r="1.7" fill="${c}"/>`;break;
+  case'bunny':o+=`<g transform="rotate(-12 137 20)"><ellipse cx="137" cy="12" rx="7.5" ry="21" fill="#fff" stroke="#ddd"/><ellipse cx="137" cy="12" rx="3.5" ry="15" fill="${c}"/></g><g transform="rotate(12 163 20)"><ellipse cx="163" cy="12" rx="7.5" ry="21" fill="#fff" stroke="#ddd"/><ellipse cx="163" cy="12" rx="3.5" ry="15" fill="${c}"/></g>`+band;break;
+  case'cat':o+=`<path d="M127,42 L129,15 L146,32Z" fill="${c}" stroke="${dk}"/><path d="M131,34 L132,22 L141,31Z" fill="#ffb6c1"/><g ${M}><path d="M127,42 L129,15 L146,32Z" fill="${c}" stroke="${dk}"/><path d="M131,34 L132,22 L141,31Z" fill="#ffb6c1"/></g>`+band;break;
+  case'chef':o+=`<path d="M126,34 Q116,10 136,12 Q142,-3 158,8 Q180,4 174,34Z" fill="#fff" stroke="#ddd"/><rect x="127" y="31" width="46" height="13" rx="2" fill="#fff" stroke="#ddd"/>`;break;
+  case'party':o+=`<path d="M137,40 L157,2 L167,38Z" fill="${c}" stroke="${dk}"/><path d="M147,21 L161,23 M142,31 L165,31" stroke="#fff" stroke-width="2"/><circle cx="157" cy="3" r="4" fill="#fdd835"/>`;break;
+  case'flowercrown':for(let i=0;i<9;i++){const x=125+i*6.3,y=42-Math.sin(i/8*Math.PI)*12;o+=`<ellipse cx="${x}" cy="${y+3}" rx="3" ry="1.5" fill="#43a047"/><circle cx="${x}" cy="${y}" r="3.3" fill="${['#fff',c,'#f48fb1'][i%3]}"/><circle cx="${x}" cy="${y}" r="1.1" fill="#fdd835"/>`;}break;
+ }
+ return`<g class="accg">${o}</g>`;
+}
+
+const JUDGES=[
+ {f:'👩‍🎨',n:'ليان',role:'خبيرة الألوان والأقمشة',k:['color','fabric','print']},
+ {f:'🧕',n:'نورة',role:'خبيرة القصّات',k:['top','skirt','len']},
+ {f:'👸',n:'سارة',role:'محررة أزياء (الحذاء والشعر والإكسسوارات)',k:['shoe','hair','acc']}
+];
+const COMM={5:['تحفة فنية! 😍','مبهرة، تستحق المنصة!'],4:['جميلة جدًا 👏','قريبة من الكمال'],3:['لطيفة، تحتاج لمسة','ليست سيئة'],2:['لا تناسب المناسبة','حاولي مرة أخرى'],1:['بعيدة تمامًا 😬','لم تعجبني']};
+let lastScore=0,round=1,total=0,theme,target=null,tab='dress';
+
+// ================== الصوت ==================
+let ac,muted=false;
+function tone(f,dur,type='triangle',vol=.12,delay=0){if(muted)return;try{ac=ac||new AudioContext();if(ac.state=='suspended')ac.resume();const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur);}catch(e){}}
+const sfx={click:()=>tone(720,.06,'sine',.07),tab:()=>{tone(520,.08,'sine',.07);tone(780,.1,'sine',.07,.06)},star:i=>tone(700+i*90,.15,'triangle',.1,i*.11),win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.12)),meh:()=>[392,330].forEach((f,i)=>tone(f,.3,'sine',.12,i*.2)),bell:()=>[1047,1319,1047].forEach((f,i)=>tone(f,.4,'sine',.1,i*.15)),pose:()=>[659,784,988,1175].forEach((f,i)=>tone(f,.18,'sine',.09,i*.09))};
+document.getElementById('snd').onclick=e=>{muted=!muted;e.target.textContent=muted?'🔇':'🔊';};
+
+// ================== أدوات الألوان ==================
+function rgb(h){h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.substr(i,2),16));}
+function shade(h,a){return'#'+rgb(h).map(c=>Math.max(0,Math.min(255,Math.round(a<0?c*(1+a):c+(255-c)*a)))).map(c=>c.toString(16).padStart(2,'0')).join('');}
+function light(h){const[r,g,b]=rgb(h);return(.299*r+.587*g+.114*b)/255>.62;}
+function near(a,b){const x=rgb(a),y=rgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])<60;}
+
+// ================== الرسم ==================
+const HEM={mini:258,short:292,knee:338,midi:388,ankle:446,floor:494};
+function skirtPath(k,h){
+ const L=h-200,s=Math.min(L,150);
+ switch(k){
+  case'aline':return`M132,200 L168,200 Q179,${200+L*.56} ${168+s*.42},${h-6} Q150,${h+15} ${132-s*.42},${h-6} Q121,${200+L*.56} 132,200Z`;
+  case'ball':return`M132,200 L168,200 C${205+s*.2},212 ${206+s*.3},${h-25} ${198+s*.3},${h} Q150,${h+18} ${102-s*.3},${h} C${94-s*.3},${h-25} ${95-s*.2},212 132,200Z`;
+  case'pencil':return`M132,200 L168,200 Q180,238 171,${h} L129,${h} Q120,238 132,200Z`;
+  case'mermaid':return`M132,200 L168,200 Q180,238 170,${h-L*.28} Q176,${h-10} ${190+s*.1},${h} Q150,${h+9} ${110-s*.1},${h} Q124,${h-10} 130,${h-L*.28} Q120,238 132,200Z`;
+  case'tulip':return`M132,200 L168,200 Q${196+s*.05},${200+L*.5} 170,${h} Q150,${h-14} 130,${h} Q${104-s*.05},${200+L*.5} 132,200Z`;
+  case'tiered':return`M132,200 L168,200 L${168+s*.45},${h} Q150,${h+10} ${132-s*.45},${h}Z`;
+  case'highlow':return`M132,200 L168,200 L${172+s*.42},${h-L*.42} Q150,${h-L*.22} ${128-s*.42},${h}Z`;
+  case'pleated':return`M132,200 L168,200 L${168+s*.32},${h} L${132-s*.32},${h}Z`;
+  case'bubble':return`M132,200 L168,200 C${196+s*.1},${200+L*.3} 196,${h-14} 164,${h} Q150,${h+5} 136,${h} C104,${h-14} ${104-s*.1},${200+L*.3} 132,200Z`;
+  case'skater':return`M132,200 L168,200 L${168+s*.7},${h} Q150,${h+20} ${132-s*.7},${h}Z`;
+ }
+}
+function skirtDetail(k,h,ink){
+ const L=h-200,s=Math.min(L,150);let o='';
+ if(k=='tiered'){for(let i=1;i<3;i++){const y=200+L*i/3,w=18+s*.45*i/3;let p=`M${150-w},${y}`;for(let x=150-w;x<150+w;x+=8)p+=` q4,6 8,0`;o+=`<path d="${p}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;}}
+ if(k=='pleated'){for(let i=-3;i<=3;i++)o+=`<path d="M${150+i*5},202 L${150+i*(5+s*.045)},${h}" stroke="${ink}" stroke-width="1"/>`;}
+ if(k=='tulip')o+=`<path d="M136,204 Q160,${200+L*.6} 168,${h-2}" fill="none" stroke="${ink}" stroke-width="1.4"/>`;
+ if(k=='ball'||k=='skater'||k=='aline')for(let i=-2;i<=2;i++)o+=`<path d="M${150+i*7},205 Q${150+i*(10+s*.08)},${200+L*.6} ${150+i*(8+s*.14)},${h}" fill="none" stroke="${ink}" stroke-width=".6" opacity=".25"/>`;
+ return o;
+}
+const BOD={
+ strapless:'M120,148 Q135,140 150,147 Q165,140 180,148 Q172,175 168,200 L132,200 Q128,175 120,148Z',
+ spag:'M120,147 Q135,156 150,150 Q165,156 180,147 Q172,175 168,200 L132,200 Q128,175 120,148Z',
+ wide:'M119,128 L131,128 Q150,160 169,128 L181,128 L180,148 Q172,175 168,200 L132,200 Q128,175 120,148Z',
+ long:'M116,120 Q150,134 184,120 L180,148 Q172,175 168,200 L132,200 Q128,175 120,148Z',
+ puff:'M116,121 Q150,140 184,121 L180,148 Q172,175 168,200 L132,200 Q128,175 120,148Z',
+ off:'M104,130 Q150,146 196,130 L194,144 Q178,150 179,152 Q172,175 168,200 L132,200 Q128,175 121,152 Q122,150 106,144Z',
+ halter:'M121,148 L143,100 L157,100 L179,148 Q172,175 168,200 L132,200 Q128,175 121,148Z',
+ one:'M117,119 L132,117 L181,148 Q172,175 168,200 L132,200 Q128,175 120,148Z',
+ vneck:'M117,119 L131,117 L150,168 L169,117 L183,119 L180,148 Q172,175 168,200 L132,200 Q128,175 120,148Z',
+ high:'M116,121 Q132,114 140,92 L160,92 Q168,114 184,121 L180,148 Q172,175 168,200 L132,200 Q128,175 120,148Z'
+};
+function sleeves(k,c){
+ const m=p=>`<path d="${p}" fill="${c}"/><path d="${p}" fill="${c}" transform="translate(300 0) scale(-1 1)"/>`;
+ if(k=='spag')return`<path d="M128,149 L125,120 M172,149 L175,120" stroke="${shade(c,-.15)}" stroke-width="2.5"/>`;
+ if(k=='long')return m('M110,118 L126,128 L111,247 L94,244Z');
+ if(k=='puff')return m('M104,128 Q102,112 118,116 Q130,122 126,136 Q114,146 104,128Z');
+ if(k=='off')return m('M100,128 L112,132 L108,150 L96,146Z');
+ if(k=='high')return'';
+ return'';
+}
+function defs(id,c){
+ const ink=light(c)?'#00000033':'#ffffff55',ink2=light(c)?'#00000055':'#ffffffaa';
+ return`<defs>
+ <linearGradient id="${id}sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".28" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".14"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+ <linearGradient id="${id}silk" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".33" stop-color="#fff" stop-opacity=".4"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="${id}satin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".42" stop-color="#fff" stop-opacity=".6"/><stop offset=".52" stop-color="#fff" stop-opacity=".05"/><stop offset=".75" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient>
+ <radialGradient id="${id}velvet" cx=".45" cy=".35"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+ <linearGradient id="${id}leather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity=".35"/><stop offset=".48" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+ <pattern id="${id}lace" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2.8" fill="none" stroke="${ink2}" stroke-width=".7"/><circle cx="0" cy="0" r="1.1" fill="${ink2}"/><circle cx="9" cy="9" r="1.1" fill="${ink2}"/></pattern>
+ <pattern id="${id}denim" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#00000030" stroke-width="1.6"/></pattern>
+ <pattern id="${id}linen" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0,1H4M1,0V4" stroke="${ink}" stroke-width=".5"/></pattern>
+ <pattern id="${id}tulle" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0,0H5M0,0V5" stroke="${ink2}" stroke-width=".4"/></pattern>
+ <pattern id="${id}chiffon" width="7" height="200" patternUnits="userSpaceOnUse"><rect width="3" height="200" fill="#ffffff2a"/></pattern>
+ <pattern id="${id}sequin" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffffaa"/><circle cx="5.5" cy="5.5" r="1.4" fill="#ffffff55"/><circle cx="5.5" cy="1.5" r=".6" fill="#fff"/></pattern>
+ <pattern id="${id}brocade" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M7,1 L13,7 L7,13 L1,7Z" fill="none" stroke="#e8c45ccc" stroke-width="1"/><circle cx="7" cy="7" r="1.6" fill="#e8c45c"/></pattern>
+ <pattern id="${id}dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="${ink2}"/></pattern>
+ <pattern id="${id}bigdots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="5.5" fill="${ink2}"/><circle cx="21" cy="21" r="5.5" fill="${ink2}"/></pattern>
+ <pattern id="${id}vstr" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="4" height="11" fill="${ink2}"/></pattern>
+ <pattern id="${id}hstr" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="4" fill="${ink2}"/></pattern>
+ <pattern id="${id}plaid" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="6" fill="${ink}"/><rect width="6" height="18" fill="${ink}"/><path d="M12,0V18M0,12H18" stroke="${ink2}" stroke-width=".8"/></pattern>
+ <pattern id="${id}flowers" width="24" height="24" patternUnits="userSpaceOnUse"><g fill="${light(c)?'#e91e63bb':'#ffffffcc'}"><circle cx="12" cy="7" r="3.2"/><circle cx="17" cy="12" r="3.2"/><circle cx="12" cy="17" r="3.2"/><circle cx="7" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.2" fill="#ffc107"/><path d="M1,23 q3,-4 6,-1" stroke="#4caf50" fill="none"/></pattern>
+ <pattern id="${id}hearts" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M9,14 C2,9 4,3 9,6 C14,3 16,9 9,14Z" fill="${light(c)?'#e91e63aa':'#ffffffaa'}"/></pattern>
+ <pattern id="${id}stars" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10,3 L12,8 L17,8 L13,11 L15,16 L10,13 L5,16 L7,11 L3,8 L8,8Z" fill="${light(c)?'#ffb300':'#ffe082'}"/></pattern>
+ <pattern id="${id}zigzag" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0,7 L3.5,2 L7,7 L10.5,2 L14,7" fill="none" stroke="${ink2}" stroke-width="1.6"/></pattern>
+ <pattern id="${id}leopard" width="22" height="22" patternUnits="userSpaceOnUse"><g fill="none" stroke="#3e2615cc" stroke-width="1.8"><path d="M4,5 q3,-3 6,0 q1,4 -3,4"/><path d="M15,14 q3,-2 5,1 q-1,4 -4,3"/></g><circle cx="7" cy="6.5" r="1.6" fill="#8d5a2bcc"/><circle cx="17.5" cy="15.5" r="1.4" fill="#8d5a2bcc"/><circle cx="16" cy="4" r="1.3" fill="#3e2615cc"/><circle cx="5" cy="17" r="1.3" fill="#3e2615cc"/></pattern>
+ <pattern id="${id}waves" width="20" height="10" patternUnits="userSpaceOnUse"><path d="M0,5 Q5,0 10,5 T20,5" fill="none" stroke="${ink2}" stroke-width="1.5"/></pattern>
+ <radialGradient id="${id}spot" cx=".5" cy="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="${id}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1f4f"/><stop offset=".75" stop-color="#7a3d78"/><stop offset="1" stop-color="#2b1238"/></linearGradient>
+ <linearGradient id="${id}skin" x1="0" x2="1"><stop offset="0" stop-color="#e9b48f"/><stop offset=".5" stop-color="#f6cfb0"/><stop offset="1" stop-color="#e0a985"/></linearGradient>
+ <linearGradient id="${id}hairg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+ </defs>`;
+}
+// ----- الشعر -----
+const CAPF='M124,74 Q120,33 150,31 Q180,33 176,74 Q172,52 150,46 Q130,49 124,74Z';
+const CAPB='M121,64 A29,33 0 1,1 179,64 A29,33 0 1,1 121,64Z';
+const STR='M124,70 Q116,120 118,192 L131,188 Q127,120 133,74Z M176,70 Q184,120 182,192 L169,188 Q173,120 167,74Z';
+const LONGB='M121,60 Q118,25 150,25 Q182,25 179,60 L187,202 Q150,213 113,202Z';
+const WAVYB='M122,60 Q117,25 150,25 Q183,25 178,60 Q192,98 181,130 Q194,162 183,198 Q151,209 126,202 Q119,201 117,198 Q106,162 119,130 Q108,98 122,60Z';
+function braid(x0,dx,n){let o='';for(let i=0;i<n;i++)o+=`<ellipse cx="${x0+i*dx}" cy="${88+i*12}" rx="7.5" ry="8"/>`;return o;}
+function curlsAt(pts,r){return pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}"/>`).join('');}
+function hairSVG(k,c,id){
+ const dk=shade(c,-.35);let back='',front=CAPF,extra='';
+ const ring=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}"/>`;
+ switch(k){
+  case'straight':back=`<path d="${LONGB}"/>`;front+=' '+STR;break;
+  case'wavy':back=`<path d="${WAVYB}"/>`;front+=' M124,70 Q112,100 122,125 Q108,156 121,181 Q125,189 132,182 Q125,169 129,156 Q136,139 132,125 Q124,100 133,74Z M176,70 Q188,100 178,125 Q191,151 180,181 Q175,189 168,182 Q176,168 172,155 Q165,138 168,125 Q176,100 167,74Z';break;
+  case'bob':back='<path d="M119,64 Q116,25 150,25 Q184,25 181,64 L187,112 Q150,122 113,112Z"/>';front+=' M124,70 Q117,96 119,114 L133,111 Q128,92 133,74Z M176,70 Q183,96 181,114 L167,111 Q172,92 167,74Z';break;
+  case'pixie':back='<path d="M123,76 Q118,29 150,29 Q182,29 177,76 L176,86 L124,86Z"/>';front='M123,72 Q121,31 152,30 Q181,32 177,68 Q168,46 150,48 Q136,54 128,68 Z M127,62 Q146,38 174,52 Q150,50 133,70Z';break;
+  case'pony':back=`<path d="${CAPB}"/><path d="M164,38 Q216,48 204,132 Q198,172 185,190 Q193,132 181,82 Q176,58 164,38Z"/>`;extra=`<circle cx="169" cy="41" r="5" fill="#e91e63"/>`;break;
+  case'highbun':back=`<path d="${CAPB}"/>${ring(150,22,18)}`;extra=`<path d="M138,22 Q150,8 162,22 Q150,34 142,24" fill="none" stroke="${dk}" stroke-width="1.5"/>`;break;
+  case'lowbun':back=`<path d="${CAPB}"/><ellipse cx="174" cy="92" rx="15" ry="14"/>`;break;
+  case'sidebraid':back=`<path d="${CAPB}"/>`;front+=braid(168,1.4,9);extra=`<circle cx="181" cy="196" r="3.5" fill="#e91e63"/>`;break;
+  case'twobraids':back=`<path d="${CAPB}"/>`;front+=braid(130,-1.2,8)+braid(170,1.2,8);break;
+  case'afro':back=`<circle cx="150" cy="58" r="52"/>`+curlsAt([[104,40],[112,18],[132,6],[158,4],[184,14],[198,36],[202,62],[196,86],[104,86],[98,62]],13);front='M118,80 Q108,38 132,26 Q150,18 168,26 Q192,38 182,80 Q178,52 150,47 Q122,52 118,80Z';break;
+  case'curls':back=`<path d="${WAVYB}"/>`+curlsAt([[116,90],[112,120],[114,150],[116,180],[184,90],[188,120],[186,150],[184,180],[135,200],[150,204],[165,200]],10);front+=' '+STR;break;
+  case'bangs':back=`<path d="${LONGB}"/>`;front='M124,76 Q120,31 150,30 Q180,31 176,76 L176,60 Q150,64 124,60Z '+STR;break;
+  case'halfup':back=`<path d="${LONGB}"/>${ring(150,30,11)}`;front+=' '+STR;break;
+  case'spacebuns':back=`<path d="${CAPB}"/>${ring(126,32,15)}${ring(174,32,15)}`;break;
+  case'curtain':back=`<path d="${LONGB}"/>`;front='M124,76 Q120,31 150,30 Q180,31 176,76 Q172,58 153,49 L150,58 L147,49 Q128,58 124,76Z '+STR;break;
+  case'shortcurl':back='<path d="M115,72 Q108,24 150,22 Q192,24 185,72 Q192,102 178,110 L122,110 Q108,102 115,72Z"/>'+curlsAt([[118,100],[134,108],[166,108],[182,100],[114,70],[186,70]],10);front='M120,76 Q114,32 150,28 Q186,32 180,76 Q174,50 150,46 Q126,50 120,76Z';break;
+ }
+ const strands=`<g fill="none" stroke="${dk}" stroke-width=".9" opacity=".45"><path d="M140,36 Q132,50 128,70"/><path d="M160,36 Q168,50 172,70"/><path d="M150,32 Q147,40 146,47"/></g>`;
+ const lt=shade(c,.3);let lines='';
+ for(let i=0;i<9;i++){const x0=118+i*7.5,dx=(i-4)*2.6;lines+=`<path d="M${x0},20 Q${x0+dx*2.5},110 ${x0+dx*4},230" stroke="${i%3?dk:lt}" stroke-width="${i%2?.7:1.1}" opacity="${i%3?.35:.3}" fill="none"/>`;}
+ const fp=front.split('<')[0];
+ let fl='';for(let i=0;i<7;i++){const a=-1+i/3;fl+=`<path d="M${150+a*4},34 Q${150+a*22},44 ${150+a*28},${70+Math.abs(a)*120}" stroke="${i%3?dk:lt}" stroke-width=".7" opacity=".35" fill="none"/>`;}
+ return{
+  back:`<g class="hairg" fill="${c}"><clipPath id="${id}hb">${back}</clipPath><g stroke="${dk}" stroke-width="1.7" stroke-linejoin="round" paint-order="stroke">${back}</g><g fill="url(#${id}hairg)">${back}</g><g clip-path="url(#${id}hb)">${lines}<ellipse cx="140" cy="60" rx="10" ry="40" fill="#fff" opacity=".12"/></g></g>`,
+  frontClip:`<clipPath id="${id}hf"><path d="${fp}"/></clipPath><g clip-path="url(#${id}hf)" class="hairg">${fl}<path d="M130,53 Q140,38 151,39 M155,39 Q165,42 170,50" stroke="#fff" stroke-width="3.2" opacity=".32" stroke-linecap="round" fill="none"/></g>`,
+  front:`<g class="hairg"><path d="${front.split('<')[0]}" fill="${c}"/>${front.includes('<')?'<g fill="'+c+'">'+front.slice(front.indexOf('<'))+'</g>':''}<path d="${front.split('<')[0]}" fill="url(#${id}hairg)"/>${strands}${extra}</g>`
+ };
+}
+// ----- الحذاء (القدم اليسرى ثم عكسها) -----
+function shoeSVG(k,c){
+ const dk=shade(c,-.4),hl=shade(c,.35);
+ const heel=`<path d="M147,489 L147,503 L152,503 L153,488Z" fill="${dk}"/>`;
+ const pump=`<path d="M136,481 Q144,478 151,481 L152,489 Q149,498 137,499 Q124,499 125,492 Q129,485 136,481Z" fill="${c}" stroke="${dk}" stroke-width="1.25"/><path d="M128,490 Q134,486 140,486" stroke="${hl}" stroke-width="2" stroke-linecap="round" fill="none"/>`;
+ const stil=`<path d="M150,487 L150.5,504 L152.2,504 L153,487Z" fill="${dk}"/><path d="M137,481 Q145,478 151,481 L152,489 Q148,497 134,499 Q118,501 121,496 Q128,488 137,481Z" fill="${c}"/><path d="M125,494 Q132,489 140,488" stroke="${hl}" stroke-width="1.2" fill="none"/>`;
+ const closed=top=>`<path d="M137,${top} L151,${top} L152,489 Q149,499 137,500 Q123,500 124,492 Q128,484 136,478Z" fill="${c}"/>`;
+ switch(k){
+  case'pumps':return heel+pump;
+  case'stiletto':return stil;
+  case'sneakers':return`<path d="M137,466 L151,466 Q156,478 154,490 Q150,499 136,499 Q122,499 123,492 Q126,480 137,474Z" fill="${c}"/><path d="M121,493 L155,492 L155,499 Q150,503 136,503 Q121,503 121,498Z" fill="#fafafa" stroke="#0002"/><path d="M138,474 L149,472 M136,479 L150,477 M134,484 L151,482" stroke="${light(c)?'#555':'#fff'}" stroke-width="1.3"/>`;
+  case'ankleboot':return`<path d="M147,492 L147,503 L153,503 L153,490Z" fill="${dk}"/>`+closed(448)+`<path d="M137,448 L151,448" stroke="${dk}" stroke-width="2"/>`;
+  case'kneeboot':return`<path d="M147,492 L147,503 L153,503 L153,490Z" fill="${dk}"/><path d="M134,356 L154,356 L152,489 Q149,499 137,500 Q123,500 124,492 Q128,484 136,478Z" fill="${c}"/><path d="M134,356 L154,356" stroke="${dk}" stroke-width="3"/><path d="M140,362 L139,470" stroke="${hl}" stroke-width="2" opacity=".6"/>`;
+  case'sandals':return`<path d="M124,496 Q126,501 137,501 Q151,501 153,494 L153,498 Q150,504 137,504 Q123,504 123,498Z" fill="${dk}"/><path d="M147,496 L147,503 L151,503 L152,494Z" fill="${dk}"/><path d="M138,476 L151,474 M129,489 L149,486 M140,476 L136,488" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+  case'flats':return`<path d="M134,486 Q143,483 151,486 L151,491 Q148,500 137,500 Q124,500 125,493 Q129,488 134,486Z" fill="${c}"/><circle cx="131" cy="488" r="2.6" fill="${dk}"/><circle cx="136" cy="487" r="2.6" fill="${dk}"/>`;
+  case'platform':return`<path d="M146,488 L146,504 L153,504 L153,487Z" fill="${dk}"/>`+pump+`<path d="M123,495 L152,491 L152,499 L123,503Z" fill="${dk}"/>`;
+  case'wedge':return pump+`<path d="M136,499 L153,488 L153,504 L136,504Z" fill="${dk}"/>`;
+  case'maryjane':return heel+pump+`<path d="M137,480 L151,477" stroke="${c}" stroke-width="3"/><path d="M149,475 l3,3 -3,3 -3,-3Z" fill="${hl}" stroke="${dk}" stroke-width=".7"/>`;
+  case'loafers':return closed(472)+`<path d="M130,487 Q140,481 149,484" stroke="${dk}" stroke-width="1.6" fill="none"/><path d="M134,484 L146,482" stroke="${hl}" stroke-width="2"/>`;
+  case'bridal':return stil+`<g fill="#fff"><circle cx="130" cy="494" r="1"/><circle cx="137" cy="490" r="1.2"/><circle cx="144" cy="485" r="1"/><circle cx="141" cy="494" r=".9"/><circle cx="148" cy="489" r="1.1"/></g><path d="M139,482 l2,-3 l2,3 l-2,3Z" fill="#fff"/>`;
+ }
+}
+
+const mir=p=>p.replace(/(-?\d+\.?\d*),(-?\d+\.?\d*)/g,(m,x,y)=>(+(300-x).toFixed(1))+','+y);
+const PANTS={skinny:[6,6],straight:[10,10],wide:[18,15],flare:[21,7],palazzo:[30,24],jogger:[7,11],cargo:[11,12],culotte:[21,18],bootcut:[14,8],paperbag:[11,11]};
+function pantsPath(k,h){const[w,kn]=PANTS[k],ky=200+(h-200)*.55,cx=141,inr=Math.min(cx+w,151);
+ return`M131,198 L150,198 L150,246 Q${Math.min(cx+2+kn,151)},${ky} ${inr},${h} L${cx-w},${h} Q${cx-6-kn},${ky} 127,232 Q127,212 131,198Z`;}
+function pantsDetail(k,h,ink,c){
+ let o=`<path d="M150,200 L150,246" stroke="${ink}" stroke-width="1.2"/><path d="M140,204 Q137,214 133,216" stroke="${ink}" fill="none"/><path d="M160,204 Q163,214 167,216" stroke="${ink}" fill="none"/>`;
+ const[w]=PANTS[k],dk=shade(c,-.3);
+ if(k=='jogger'&&h>300)o+=`<path d="M134,${h-6} L148,${h-6} L148,${h} L134,${h}Z" fill="${dk}"/><path d="M166,${h-6} L152,${h-6} L152,${h} L166,${h}Z" fill="${dk}"/>`;
+ if(k=='cargo'&&h>300)[[124,285],[164,285]].forEach(([x,y])=>o+=`<rect x="${x}" y="${y}" width="12" height="16" rx="2" fill="${dk}" opacity=".5" stroke="${ink}"/><path d="M${x},${y+4}h12" stroke="${ink}"/>`);
+ if(k=='paperbag'){let p='M130,194';for(let x=130;x<170;x+=5)p+=' q2.5,-6 5,0';o+=`<path d="${p} L170,202 L130,202Z" fill="${c}" stroke="${dk}"/><path d="M140,202 l10,8 l10,-8" stroke="${dk}" fill="none" stroke-width="2"/>`;}
+ if(w>=18)for(let i=0;i<3;i++)o+=`<path d="M${136+i*4},250 L${130-w*.3+i*6},${h}" stroke="${ink}" opacity=".5"/><path d="M${164-i*4},250 L${170+w*.3-i*6},${h}" stroke="${ink}" opacity=".5"/>`;
+ return o;}
+const NECK={crew:'L140,113 Q150,121 160,113 L',scoop:'L136,114 Q150,140 164,114 L',v:'L139,113 L150,142 L161,113 L',high:'L140,92 L160,92 L'};
+const SLV={short:'M117,119 L106,123 L101,153 L116,155 L121,140Z',long:'M117,118 L106,122 L101,170 L96,246 L110,247 L114,190 L120,146Z',puff:'M118,120 Q99,117 99,140 Q103,153 117,148Z',band:'M100,128 L112,132 L108,150 L96,146Z',none:''};
+const BL={tee:['crew','short',224],shirt:['crew','long',224],crop:['crew','short',178],tank:['tank','none',224],ruffle:['scoop','puff',224],wrap:['v','long',224],sweater:['high','long',226],offblouse:['off','band',222],peplum:['scoop','short',204],bow:['crew','long',224],hoodie:['crew','long',228],blazer:['v','long',238]};
+function blouseSVG(s,id){
+ const b=id+'b',c=s.topColor,[nk,sl,hy]=BL[s.blouse],dk=shade(c,-.3),ink=light(c)?'#00000035':'#ffffff60';
+ let body;
+ if(nk=='off')body=`M104,130 Q150,142 196,130 L194,146 Q180,150 181,152 Q177,182 177,${hy} L123,${hy} Q123,182 119,152 Q120,150 106,146Z`;
+ else if(nk=='tank')body=`M121,128 L132,128 Q150,150 168,128 L179,128 L181,150 Q177,182 177,${hy} L123,${hy} Q123,182 119,150Z`;
+ else body=`M117,120 ${NECK[nk]}183,120 L181,150 Q177,182 177,${hy} L123,${hy} Q123,182 119,150Z`;
+ const shp=[body];if(SLV[sl])shp.push(SLV[sl],mir(SLV[sl]));
+ if(s.blouse=='peplum')shp.push('M123,202 L177,202 Q192,222 188,232 Q150,240 112,232 Q108,222 123,202Z');
+ const fab=s.topFabric=='cotton'?'':s.topFabric;
+ const lay=f=>shp.map(p=>`<path d="${p}" fill="${f}"/>`).join('');
+ let det='';
+ if(s.blouse=='shirt'||s.blouse=='blazer'){
+  const col=s.blouse=='blazer'?'M139,113 L150,160 L134,130 L137,116Z':'M140,113 L150,124 L143,131 L135,117Z';
+  det+=`<path d="${col}" fill="${shade(c,-.12)}" stroke="${dk}"/><path d="${mir(col)}" fill="${shade(c,-.12)}" stroke="${dk}"/>`;
+  (s.blouse=='blazer'?[178,200]:[132,150,168,186,204]).forEach(y=>det+=`<circle cx="150" cy="${y}" r="1.8" fill="${dk}"/>`);
+  if(s.blouse=='shirt')det+=`<path d="M150,124 L150,224" stroke="${dk}" stroke-width=".8"/>`;}
+ if(s.blouse=='ruffle')det+=`<path d="M134,116 Q150,146 166,116" fill="none" stroke="${shade(c,.2)}" stroke-width="5" stroke-dasharray="3 1"/><path d="M137,128 Q150,152 163,128" fill="none" stroke="${shade(c,.2)}" stroke-width="4" stroke-dasharray="3 1"/>`;
+ if(s.blouse=='wrap')det+=`<path d="M139,113 Q152,170 177,205" stroke="${dk}" stroke-width="1.5" fill="none"/><path d="M150,142 Q140,180 124,205" stroke="${ink}" fill="none"/>`;
+ if(s.blouse=='bow')det+=`<path d="M150,118 L136,110 L136,126Z M150,118 L164,110 L164,126Z" fill="${shade(c,-.15)}" stroke="${dk}"/><circle cx="150" cy="118" r="3.5" fill="${dk}"/><path d="M148,120 L142,146 M152,120 L158,146" stroke="${shade(c,-.15)}" stroke-width="4"/>`;
+ if(s.blouse=='hoodie')det+=`<path d="M124,121 Q150,100 176,121 Q150,134 124,121Z" fill="${shade(c,-.15)}" stroke="${dk}"/><path d="M145,124 L144,150 M155,124 L156,150" stroke="#fff" stroke-width="1.5"/><path d="M132,190 L168,190 L173,216 L127,216Z" fill="none" stroke="${dk}"/>`;
+ if(s.blouse=='sweater'){for(let x=126;x<176;x+=4)det+=`<path d="M${x},${hy-8} L${x},${hy}" stroke="${dk}" opacity=".6"/>`;for(let x=142;x<160;x+=3)det+=`<path d="M${x},93 L${x},112" stroke="${dk}" opacity=".5"/>`;}
+ if(s.blouse=='tee'||s.blouse=='crop')det+=`<path d="M140,113 Q150,121 160,113" stroke="${dk}" stroke-width="2" fill="none"/>`;
+ return`<g class="topg">${defs(b,c)}
+  <path d="${body}" fill="#000" opacity=".25" transform="translate(0 4)" filter="url(#${id}blur)"/>
+  ${lay(c)}${s.topPrint!='none'?lay(`url(#${b}${s.topPrint})`):''}${fab?lay(`url(#${b}${fab})`):''}${lay(`url(#${b}sh)`)}
+  ${shp.map(p=>`<path d="${p}" fill="none" stroke="${dk}" stroke-width="1"/>`).join('')}
+  <path d="M123,${hy} L177,${hy}" stroke="${dk}" stroke-width="1.5"/>${det}</g>`;
+}
+function draw(s,id,small){
+ const c=s.color,h=HEM[s.len],ink=light(c)?'#00000030':'#ffffff50';
+ const sep=s.outfit!='dress',pl=s.outfit=='pantset'?pantsPath(s.pants,h):null;
+ const sk=pl?pl+' '+mir(pl):skirtPath(s.skirt,h),shapes=pl?[pl,mir(pl)]:[sk];
+ if(!sep)shapes.push(BOD[s.top]);const bodD=sep?'M0,0Z':BOD[s.top];
+ const lay=f=>shapes.map(p=>`<path d="${p}" fill="${f}"/>`).join('');
+ const fab={cotton:'',linen:`url(#${id}linen)`,silk:`url(#${id}silk)`,satin:`url(#${id}satin)`,lace:`url(#${id}lace)`,velvet:`url(#${id}velvet)`,denim:`url(#${id}denim)`,chiffon:`url(#${id}chiffon)`,sequin:`url(#${id}sequin)`,tulle:`url(#${id}tulle)`,leather:`url(#${id}leather)`,brocade:`url(#${id}brocade)`}[s.fabric];
+ const pr=s.print=='none'?'':`url(#${id}${s.print})`;
+ const hair=hairSVG(s.hair,s.hairColor,id),sh=shoeSVG(s.shoe,s.shoeColor);
+ const M='transform="translate(300 0) scale(-1 1)"';
+ const SKD='#a76b50';
+ const arm='M119,119 Q107,121 105,138 L103,170 Q102,184 103,192 L100,214 Q98,232 98,245 Q94,253 95,263 Q96,269 99,270 Q102,270 103,264 L104,258 Q107,261 107,255 L106,245 Q107,232 110,214 L114,190 Q116,178 116,168 L120,146Z';
+  const leg='M130,232 Q126,288 134,334 Q132,346 135,360 Q132,404 139,470 L148,470 Q151,420 149,362 Q153,346 151,334 Q157,290 153,232Z';
+ const foot='M139,468 L149,468 L151,484 Q149,497 137,498 Q125,498 126,491 Q131,484 139,478Z';
+ const torso='M119,119 Q124,113 141,111 L159,111 Q176,113 181,119 Q184,150 171,192 Q168,200 170,214 L172,236 L128,236 L130,214 Q132,200 129,192 Q116,150 119,119Z';
+ const face='M125,64 C123,43 136,35 150,35 C164,35 177,43 175,64 C178,83 166,101 150,101 C134,101 122,83 125,64Z';
+ const eye=(x,flip)=>`<g transform="translate(${x} 0) scale(${flip} 1)">
+  <path d="M-8,61 Q-3,57 5,60" fill="none" stroke="${shade(s.hairColor,-.28)}" stroke-width="1.45" stroke-linecap="round"/>
+  <path d="M-9,70 C-7,62 5,62 8,70 C5,78 -5,79 -9,70Z" fill="#fffaf6"/>
+  <ellipse cx=".4" cy="70.7" rx="5" ry="6" fill="url(#${id}eye)"/>
+  <ellipse cx=".7" cy="70.7" rx="2.5" ry="3.5" fill="#35253e"/>
+  <circle cx="-1" cy="68" r="1.65" fill="#fff"/><circle cx="2.4" cy="73.1" r=".75" fill="#fff"/>
+  <path d="M-11,66 L-8.5,69.3 C-5.5,62 4.5,62 8,69" fill="none" stroke="#4c3046" stroke-width="1.45" stroke-linecap="round"/>
+ </g>`;
+ return`<svg class="fig" viewBox="0 0 300 520" role="img" aria-label="${val('color',s.color)[1]}، ${val('fabric',s.fabric)[1]}، ${val('hair',s.hair)[1]}، ${val('shoe',s.shoe)[1]}" ${small?'style="max-width:200px"':''}>${defs(id,c)}
+ <defs>
+  <filter id="${id}blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="${id}soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+  <clipPath id="${id}skc"><path d="${sk}"/></clipPath>
+  <clipPath id="${id}bdc"><path d="${bodD}"/></clipPath>
+  <radialGradient id="${id}face" cx=".37" cy=".35" r=".76">
+   <stop stop-color="#ffe3cb"/><stop offset=".7" stop-color="#f6bd9f"/><stop offset="1" stop-color="#eb9d82"/>
+  </radialGradient>
+  <radialGradient id="${id}blush">
+   <stop stop-color="#f07890" stop-opacity=".62"/><stop offset="1" stop-color="#f07890" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="${id}eye" x2="0" y2="1">
+   <stop stop-color="#513052"/><stop offset="1" stop-color="#ab6181"/>
+  </linearGradient>
+  <linearGradient id="${id}limb" x1="0" x2="1"><stop offset="0" stop-color="#dd977a"/><stop offset=".45" stop-color="#ffcfad"/><stop offset=".7" stop-color="#f5b996"/><stop offset="1" stop-color="#d9957c"/></linearGradient>
+  <radialGradient id="${id}wall" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#fffcf4"/><stop offset=".6" stop-color="#f9dff2"/><stop offset="1" stop-color="#dceaff"/></radialGradient>
+  <linearGradient id="${id}floor" x2="0" y2="1"><stop stop-color="#eee1ff" stop-opacity="0"/><stop offset="1" stop-color="#dcdcff"/></linearGradient>
+  <linearGradient id="${id}studioLight" x2="1" y2="1"><stop stop-color="#fffaf1" stop-opacity=".65"/><stop offset=".66" stop-color="#fffaf1" stop-opacity="0"/></linearGradient>
+ </defs>
+ <rect width="300" height="520" fill="url(#${id}wall)"/>
+ <rect width="300" height="520" fill="url(#${id}studioLight)"/>
+ <path d="M0,412 Q145,435 300,421 V520 H0Z" fill="url(#${id}floor)"/>
+ <g class="bgmotes" fill="#fff" pointer-events="none">
+  <path d="M63,97 Q63,106 72,106 Q63,106 63,115 Q63,106 54,106 Q63,106 63,97Z"/>
+  <path d="M239,155 Q239,162 246,162 Q239,162 239,169 Q239,162 232,162 Q239,162 239,155Z"/>
+  <path d="M58,310 Q58,316 64,316 Q58,316 58,322 Q58,316 52,316 Q58,316 58,310Z"/>
+  <circle cx="82" cy="140" r="2.5"/><circle cx="222" cy="91" r="2"/><circle cx="245" cy="294" r="2.5"/>
+ </g>
+ <ellipse class="shadow" cx="163" cy="500" rx="62" ry="10" fill="#785c9f" opacity=".22" filter="url(#${id}blur)"/>
+ <ellipse cx="149" cy="500" rx="31" ry="4" fill="#785c9f" opacity=".28" filter="url(#${id}soft)"/>
+ ${hair.back}
+ <path d="${arm}" fill="url(#${id}limb)" stroke="#c3826a" stroke-width=".85" stroke-linejoin="round"/><path d="${arm}" fill="url(#${id}limb)" stroke="#c3826a" stroke-width=".85" stroke-linejoin="round" ${M}/>
+ <path d="M100,252 L101,264 M103,252 L104,266" stroke="${SKD}" stroke-width=".5" opacity=".6"/>
+ <g transform="translate(-4 0)">
+ <path d="${leg}" fill="url(#${id}limb)" stroke="#c3826a" stroke-width=".85" stroke-linejoin="round"/><path d="${leg}" fill="url(#${id}limb)" stroke="#c3826a" stroke-width=".85" stroke-linejoin="round" transform="translate(308 0) scale(-1 1)"/>
+ <path d="M136,338 Q142,343 148,338" stroke="${SKD}" stroke-width=".8" fill="none" opacity=".6"/><path d="M136,338 Q142,343 148,338" stroke="${SKD}" stroke-width=".8" fill="none" opacity=".6" transform="translate(308 0) scale(-1 1)"/>
+ <path d="${foot}" fill="url(#${id}limb)" stroke="#c3826a" stroke-width=".85" stroke-linejoin="round"/><path d="${foot}" fill="url(#${id}limb)" stroke="#c3826a" stroke-width=".85" stroke-linejoin="round" transform="translate(308 0) scale(-1 1)"/>
+ <g class="shoeg">${sh}<g transform="translate(308 0) scale(-1 1)">${sh}</g></g>
+ </g>
+ <path d="${torso}" fill="url(#${id}limb)" stroke="#c3826a" stroke-width=".85" stroke-linejoin="round"/>
+ <path d="M140,88 L160,88 L161,114 Q150,121 139,114Z" fill="url(#${id}limb)" stroke="#c3826a" stroke-width=".85" stroke-linejoin="round"/>
+ <path d="M140,100 Q150,108 160,100 L160,90 L140,90Z" fill="#c98a6a" opacity=".45" filter="url(#${id}soft)"/>
+ <path d="M131,122 Q141,126 148,124 M152,124 Q159,126 169,122" stroke="${SKD}" stroke-width="1" fill="none" opacity=".7"/>
+ <g class="dressg">
+  ${shapes.map(p=>`<path d="${p}" fill="${c}" stroke="${shade(c,-.35)}" stroke-width="2" stroke-linejoin="round" paint-order="stroke"/>`).join('')}
+  ${fab?lay(fab):''}${pr?lay(pr):''}
+  <g clip-path="url(#${id}skc)" fill="none" stroke-linecap="round">
+   <path d="M140,209 Q135,${200+(h-200)*.5} ${133-(h-200)*.11},${h-12}" stroke="#fff" stroke-width="4" opacity=".38"/>
+   <path d="M160,211 Q166,${200+(h-200)*.55} ${163+(h-200)*.14},${h-13}" stroke="${shade(c,-.43)}" stroke-width="2.2" opacity=".23"/>
+  </g>
+  ${pl?pantsDetail(s.pants,h,ink,c):skirtDetail(s.skirt,h,ink)}
+  ${sep?'':sleeves(s.top,c)}
+  ${s.fabric=='lace'?`<path d="${sk.split('Z')[0]}" fill="none" stroke="${ink}" stroke-dasharray="2 3" stroke-width="2"/>`:''}
+  <path d="M132,200 Q150,203 168,200" fill="none" stroke="${shade(c,-.35)}" stroke-width="1.6"/>
+ </g>
+ ${sep?blouseSVG(s,id):""}
+ <g pointer-events="none">
+  <ellipse cx="125" cy="72" rx="4" ry="6" fill="#eeaa8e"/>
+  <ellipse cx="175" cy="72" rx="4" ry="6" fill="#eeaa8e"/>
+  <path d="${face}" fill="url(#${id}face)"/>
+  <ellipse class="blush" cx="133" cy="81" rx="8" ry="5.5" fill="url(#${id}blush)" opacity=".72"/>
+  <ellipse class="blush" cx="167" cy="81" rx="8" ry="5.5" fill="url(#${id}blush)" opacity=".72"/>
+  <g class="eyeg">${eye(139,1)}</g><g class="eyeg" style="animation-delay:.12s">${eye(161,-1)}</g>
+  <path d="M148,80 Q150,82.7 152,80" stroke="#cd856e" stroke-width=".9" fill="none" stroke-linecap="round"/>
+  <g class="mouth">
+  <path d="M143,87 Q150,90 157,87 Q156,94 150,94 Q144,94 143,87Z" fill="#a34867"/>
+  <path d="M144.4,87.6 Q150,89.5 155.6,87.6 Q154,90.7 150,90.6 Q146,90.7 144.4,87.6Z" fill="#fff8f4"/>
+  <path d="M147,92.8 Q150,90.8 153,92.8 Q150,94.8 147,92.8Z" fill="#f48ba5"/>
+  </g>
+  <path class="mouth-smile" d="M139,87 Q150,100 161,87 Q156,96 150,97 Q144,96 139,87Z" fill="#a34867"/>
+ <path class="mouth-smile" d="M143,89 Q150,95 157,89 Q154,92.5 150,92.6 Q146,92.5 143,89Z" fill="#fff8f4"/>
+ </g>
+ ${hair.front}${hair.frontClip}${accSVG(s)}
+ </svg>`;
+}
+
+// ================== الواجهة ==================
+function setTab(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t==t));buildPanel();const P=document.getElementById('panel');P.scrollTop=0;P.classList.remove('in');void P.offsetWidth;P.classList.add('in');}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{sfx.tab();setTab(b.dataset.t);});
+function buildPanel(){
+ const P=document.getElementById('panel');P.innerHTML='';
+ if(tab=='top'&&d.outfit=='dress')P.innerHTML='<p style="text-align:center;color:#8a7a90">اختاري «بلوزة + تنورة» أو «بلوزة + بنطلون» من نوع الإطلالة في قسم الفستان 👗</p>';
+ KEYS.filter(k=>OPT[k].tab==tab&&shown(k,d)).forEach(k=>{
+  const div=document.createElement('div');div.className='grp';
+  div.innerHTML=`<h3>${OPT[k].t}<small>${OPT[k].v.length} خيار — ${val(k,d[k])[1]}</small></h3><div class="opts"></div>`;
+  const box=div.lastChild;
+  OPT[k].v.forEach(([v,label])=>{
+   const b=document.createElement('button');b.className='opt'+(OPT[k].color?' sw':'')+(d[k]==v?' on':'');
+   b.setAttribute('aria-pressed',String(d[k]===v));
+   if(OPT[k].color){b.style.background=v;b.title=label;b.setAttribute('aria-label',label);}else b.textContent=label;
+   b.onclick=()=>{
+    const index=Array.from(P.querySelectorAll('.opt')).indexOf(b);
+    const scroll=P.scrollTop;
+    d[k]=v;sfx.click();buildPanel();render(true);
+    P.querySelectorAll('.opt')[index].focus({preventScroll:true});
+    P.scrollTop=scroll;
+   };box.appendChild(b);
+  });
+  P.appendChild(div);
+ });
+}
+const POSES=['pose-sway','pose-curtsy','pose-flash'];
+const REACTS=['✨ واو!','💖 حلو!','👗 أنيقة!','⭐ تألقي!'];
+let poseI=0;
+const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burstAt(clientX,clientY,n=12){
+ if(reduceMotion())return;
+ const fx=document.getElementById('fx');if(!fx)return;
+ const r=fx.getBoundingClientRect();
+ const x=clientX-r.left,y=clientY-r.top;
+ const colors=['#ffd4e9','#e9dcff','#fff','#fdd835','#f48fb1','#81d4fa'];
+ for(let i=0;i<n;i++){
+  const s=document.createElement('i');s.className='burst';
+  const ang=Math.random()*Math.PI*2,dist=28+Math.random()*78;
+  s.style.left=x+'px';s.style.top=y+'px';
+  s.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+  s.style.setProperty('--dy',Math.sin(ang)*dist+'px');
+  s.style.background=colors[i%colors.length];
+  if(i%3==0){s.style.borderRadius='2px';s.style.width='6px';s.style.height='6px';}
+  fx.appendChild(s);s.addEventListener('animationend',()=>s.remove());
+ }
+}
+function burstCenter(){const fx=document.getElementById('fx');if(!fx)return;const r=fx.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height*0.42,16);}
+function showReact(){
+ const el=document.getElementById('react');if(!el)return;
+ el.textContent=REACTS[poseI%REACTS.length];
+ el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+}
+function clearPose(fig){POSES.forEach(n=>fig.classList.remove(n));fig.classList.remove('posing','swap');}
+function pose(ev){
+ const fig=document.querySelector('#psvg .fig');if(!fig)return;
+ if(reduceMotion()){sfx.click();return;}
+ clearPose(fig);void fig.offsetWidth;
+ const name=POSES[poseI++%POSES.length];
+ fig.classList.add(name,'posing');
+ const done=e=>{if(e.target!==fig)return;clearPose(fig);fig.removeEventListener('animationend',done);};
+ fig.addEventListener('animationend',done);
+ sfx.pose();showReact();
+ if(ev&&ev.clientX)burstAt(ev.clientX,ev.clientY,14);else burstCenter();
+}
+function render(animated){
+ document.getElementById('psvg').innerHTML=draw(d,'p');
+ if(!animated||reduceMotion())return;
+ const fig=document.querySelector('#psvg .fig');if(!fig)return;
+ fig.classList.add('swap');
+ const done=e=>{if(e.target!==fig)return;fig.classList.remove('swap');fig.removeEventListener('animationend',done);};
+ fig.addEventListener('animationend',done);
+ burstCenter();
+}
+document.getElementById('psvg').addEventListener('click',e=>{
+ const hot=e.target.closest('.hairg,.accg,.topg,.shoeg,.dressg');
+ if(e.target.closest('.hairg')){sfx.tab();setTab('hair');}
+ else if(e.target.closest('.accg')){sfx.tab();setTab('acc');}
+ else if(e.target.closest('.topg')){sfx.tab();setTab('top');}
+ else if(e.target.closest('.shoeg')){sfx.tab();setTab('shoes');}
+ else if(e.target.closest('.dressg')){sfx.tab();setTab('dress');}
+ else pose(e);
+ if(hot)burstAt(e.clientX,e.clientY,8);
+});
+document.getElementById('poseBtn').onclick=()=>pose();
+function rand(){const s={};KEYS.forEach(k=>{const v=OPT[k].v;s[k]=v[Math.floor(Math.random()*v.length)][0];});return s;}
+document.getElementById('rand').onclick=()=>{d=rand();sfx.tab();buildPanel();render(true);};
+function pulseStat(id){const el=document.getElementById(id);if(!el)return;el.classList.remove('popstat');void el.offsetWidth;el.classList.add('popstat');}
+function confetti(n){
+ if(reduceMotion())return;
+ const layer=document.createElement('div');layer.className='confetti';layer.setAttribute('aria-hidden','true');
+ const colors=['#ffd4e9','#e9dcff','#fdd835','#f48fb1','#81d4fa','#fff','#d4af37'];
+ for(let i=0;i<n;i++){
+  const p=document.createElement('i');
+  p.style.left=Math.random()*100+'%';
+  p.style.background=colors[i%colors.length];
+  p.style.animationDelay=(Math.random()*.35)+'s';
+  p.style.animationDuration=(1.5+Math.random()*1.3)+'s';
+  p.style.width=(6+Math.random()*6)+'px';
+  layer.appendChild(p);
+ }
+ document.body.appendChild(layer);
+ setTimeout(()=>layer.remove(),2400);
+}
+function setupRound(){
+ document.getElementById('rnd').textContent=round;pulseStat('rnd');
+ const T=document.getElementById('target'),B=document.getElementById('brief');
+ if(round%6==0){
+  target=rand();theme=null;T.style.display='block';T.classList.remove('showin');void T.offsetWidth;T.classList.add('showin');document.getElementById('tsvg').innerHTML=draw(target,'t',true);
+  B.innerHTML='🔔 <b>زبونة خاصة!</b> رسمت الإطلالة التي تريدها — طابقيها للحصول على التقييم الكامل';sfx.bell();
+ }else{
+  target=null;T.style.display='none';theme=nextTheme();
+  B.innerHTML=`المرحلة ${round} — المناسبة: <b>${theme.n}</b> ${diffBadge(theme)}<p class="customer-request">«${theme.brief}»</p>${theme.need?`<p>👜 الإكسسوار المطلوب: <b>${theme.need.map(needLabel).join(' + ')}</b></p>`:''}<small>صمّمي إطلالة كاملة تناسب المناسبة: فستان أو بلوزة مع تنورة أو بنطلون + حذاء + تسريحة + إكسسوارات</small>`;
+ }
+ B.classList.remove('refresh');void B.offsetWidth;B.classList.add('refresh');
+}
+function themeDiff(th){return 1+(th.cols?1:0)+(th.need?1:0);}
+const DIFF={1:['⭐ سهلة','#dff8ef',0],2:['⭐⭐ متوسطة','#fff3c4',2],3:['⭐⭐⭐ صعبة','#ffd6e0',4]};
+const diffBadge=th=>{const x=DIFF[themeDiff(th)];return `<span class="diff" style="background:${x[1]}">${x[0]}${x[2]?` · مكافأة +${x[2]}`:''}</span>`;};
+const stars=n=>'★'.repeat(Math.floor(n))+(n%1?'<span class="half">★</span>':'')+'☆'.repeat(5-Math.ceil(n));
+// تقييم قطعة واحدة: القطع العامة (3 وسوم أو أكثر) تأخذ نصف الدرجة فقط حتى لا تفوز وصفة واحدة في كل المناسبات
+function judgeItem(k,s,th){
+ if(k=='acc'){const ok=accMatch(s,th);return{fit:ok?1:0,lab:th.need?th.need.map(needLabel).join(' و'):'الإكسسوار',acc:1};}
+ const o=val(k,s[k]),lab=o?o[1]:k;
+ if(/olor$/.test(k)&&th.cols)return{fit:th.cols.some(x=>near(x,s[k]))?1:0,lab};
+ const hit=o&&o[2].some(t=>th.tags.includes(t));
+ return{fit:hit?(o[2].length>=3?0.5:1):0,lab,gen:hit&&o[2].length>=3};
+}
+function judgeScore(j,s,th){
+ const it=j.k.map(k=>judgeItem(eff(k,s),s,th));
+ const avg=it.reduce((a,b)=>a+b.fit,0)/it.length;
+ const st=Math.max(1,Math.min(5,Math.round((1+4*avg)*2)/2));
+ const good=it.filter(x=>x.fit==1),gen=it.filter(x=>x.gen),bad=it.filter(x=>x.fit==0);
+ let c=[];
+ if(good.length)c.push('👍 أحببت: '+good.map(x=>x.lab).join('، '));
+ if(gen.length)c.push('🙂 مقبول لكنه عادي: '+gen.map(x=>x.lab).join('، '));
+ const miss=bad.filter(x=>x.acc&&th.need),off=bad.filter(x=>!(x.acc&&th.need));
+ if(off.length)c.push('👎 لا '+(off.length>1?'تناسب':'يناسب')+' المناسبة: '+off.map(x=>x.lab).join('، '));
+ if(miss.length)c.push('🎒 ينقص الإطلالة: '+miss[0].lab);
+ return{st,c:c.join('<br>')};
+}
+function judge(){
+ let html,sum=0;
+ if(target){
+  const ks=['outfit',eff('top',target),eff('skirt',target),'len','fabric','color','print','shoe','hair'].concat(target.outfit!='dress'?['topColor']:[]);
+  const ok=ks.filter(k=>/olor$/.test(k)?near(d[k],target[k]):d[k]==target[k]);
+  const sw=c=>`<span class="sw" style="background:${c}"></span>`;
+  const lbl=(k,v)=>/olor$/.test(k)?sw(v):(val(k,v)||[0,v])[1];
+  const miss=ks.filter(k=>!ok.includes(k)).map(k=>`<li><b>${OPT[k].t}:</b> طلبت ${lbl(k,target[k])} — واخترتِ ${lbl(k,d[k])}</li>`);
+  const full=ok.length==ks.length,st=full?5:Math.max(1,Math.round(ok.length/ks.length*5));
+  sum=st*3+(full?10:0);lastScore=sum;
+  html=`<h2>${full?'👩 الزبونة سعيدة جدًا! 🎉':'👩 رأي الزبونة'}</h2><p>طابقتِ ${ok.length} من ${ks.length} تفاصيل</p>
+   ${miss.length?`<div class="miss"><b>👀 ما الذي اختلف؟</b><ul>${miss.join('')}</ul></div>`:'<p>تطابق تام! مكافأة +10 ⭐</p>'}
+   ${JUDGES.map(j=>`<div class="judge"><span class="face">${j.f}</span><div><b>${j.n}</b><div class="stars">${stars(st)}</div></div></div>`).join('')}`;
+  full?sfx.win():sfx.meh();
+ }else{
+  html=`<h2>تقييم المقيّمات — ${theme.n}</h2>`;
+  JUDGES.forEach((j,i)=>{
+   const r=judgeScore(j,d,theme),st=r.st;sum+=st;
+   html+=`<div class="judge"><span class="face">${j.f}</span><div><b>${j.n}</b> <small>${j.role}</small><div class="stars">${stars(st)}</div><small><b>${COMM[Math.round(st)][Math.floor(Math.random()*2)]}</b><br>${r.c}</small></div></div>`;
+   for(let s=0;s<Math.ceil(st);s++)sfx.star(i*5+s);
+  });
+  const bx=DIFF[themeDiff(theme)][2],earned=bx&&sum>=10?bx:0;
+  if(bx)html+=`<p>${earned?`🏅 مناسبة ${DIFF[themeDiff(theme)][0].split(' ')[1]}: مكافأة +${bx} ⭐`:`🏅 مكافأة الصعوبة (+${bx}) تحتاج 10 نجوم أو أكثر`}</p>`;
+  html+=`<p>مجموع المرحلة: <b>${sum+earned}</b> / 15</p>`;sum+=earned;lastScore=sum;
+ }
+ total+=sum;document.getElementById('tot').textContent=total;pulseStat('tot');saveProgress();
+ html+=`<button class="main" id="nx" style="width:100%">${(round+1)%6==0?'🔔 التالي: الزبونة الخاصة':'المرحلة التالية ←'}</button>`;
+ confetti(lastScore>=12?48:18);
+ document.getElementById('res').innerHTML=html;document.getElementById('overlay').style.display='flex';
+ document.getElementById('nx').onclick=()=>{document.getElementById('overlay').style.display='none';round++;saveProgress();setupRound();};
+}
+document.getElementById('go').onclick=judge;
+// ================== الحسابات والتصاميم والمتجر (محفوظة على هذا الجهاز) ==================
+const MEM={};let STORE_OK=true;try{localStorage.setItem('jw_t','1');localStorage.removeItem('jw_t')}catch(e){STORE_OK=false}
+const LS={get(k,f){try{const v=STORE_OK?localStorage.getItem(k):MEM[k];return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){const j=JSON.stringify(v);if(!STORE_OK){MEM[k]=j;return true}try{localStorage.setItem(k,j);return true}catch(e){return false}}};
+if(!STORE_OK)document.querySelector('.lbox small').textContent='⚠️ هذا المتصفح لا يسمح بالحفظ هنا: ستضيع الحسابات عند إغلاق الصفحة';
+const hashPin=(u,p)=>{let h=5381;for(const c of u+'|'+p+'|jawhara')h=((h<<5)+h+c.charCodeAt(0))|0;return (h>>>0).toString(36);};
+let users=LS.get('jw_users',{}),me=null;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lmode='in';
+function setLMode(m){lmode=m;document.getElementById('tIn').classList.toggle('on',m=='in');document.getElementById('tNew').classList.toggle('on',m=='new');
+ document.getElementById('fName').style.display=m=='new'?'block':'none';document.getElementById('lGo').textContent=m=='new'?'إنشاء الحساب 🎀':'دخول ✨';document.getElementById('lerr').textContent='';}
+document.getElementById('tIn').onclick=()=>setLMode('in');document.getElementById('tNew').onclick=()=>setLMode('new');
+function doLogin(){
+ const name=document.getElementById('iName').value.trim(),u=document.getElementById('iUser').value.trim().toLowerCase(),p=document.getElementById('iPin').value.trim(),E=document.getElementById('lerr');
+ if(!/^[\p{L}\p{N}_]{3,16}$/u.test(u))return E.textContent='اسم المستخدم من 3 إلى 16 حرفًا أو رقمًا، بلا مسافات';
+ if(!/^\d{4,6}$/.test(p))return E.textContent='الرقم السري من 4 إلى 6 أرقام فقط';
+ if(lmode=='new'){
+  if(!name)return E.textContent='اكتبي اسمكِ';
+  if(users[u])return E.textContent='اسم المستخدم مأخوذ، جرّبي اسمًا آخر';
+  users[u]={name,pin:hashPin(u,p),round:1,total:0,designs:[]};LS.set('jw_users',users);
+ }else if(!users[u]||users[u].pin!==hashPin(u,p))return E.textContent='اسم المستخدم أو الرقم السري غير صحيح';
+ me=u;LS.set('jw_last',u);document.getElementById('iPin').value='';
+ round=users[u].round||1;total=users[u].total||0;document.getElementById('tot').textContent=total;
+ document.getElementById('who').innerHTML='👧 '+esc(users[u].name);document.getElementById('acct').style.display='flex';
+ document.getElementById('login').style.display='none';setupRound();
+ document.querySelectorAll('main .card').forEach(c=>{c.style.animation='none';void c.offsetWidth;c.style.animation='';});
+}
+document.getElementById('lGo').onclick=doLogin;
+document.getElementById('iPin').addEventListener('keydown',e=>{if(e.key=='Enter')doLogin();});
+function saveProgress(){if(!me)return;users[me].round=round;users[me].total=total;LS.set('jw_users',users);}
+document.getElementById('bOut').onclick=()=>{saveProgress();me=null;document.getElementById('acct').style.display='none';document.getElementById('iUser').value=LS.get('jw_last','');setLMode('in');document.getElementById('login').style.display='flex';};
+function popup(html,wide){const R=document.getElementById('res');R.className=wide?'wide':'';R.innerHTML=html+'<button class="sec" id="pcl" style="width:100%;margin-top:8px">إغلاق</button>';document.getElementById('overlay').style.display='flex';document.getElementById('pcl').onclick=closePop;}
+function closePop(){document.getElementById('overlay').style.display='none';document.getElementById('res').className='';}
+let gid=0;const thumb=st=>draw(st,'g'+(gid++),true);
+document.getElementById('bSave').onclick=()=>{
+ const my=users[me].designs;if(my.length>=40)return popup('<h2>📁 الخزانة ممتلئة</h2><p>احذفي تصميمًا قديمًا من «تصاميمي» أولًا (الحد 40 تصميمًا).</p>');
+ popup(`<h2>💾 حفظ التصميم</h2><div class="gal" style="grid-template-columns:1fr"><div class="gi">${thumb(d)}</div></div><label style="display:block;text-align:right">اسم التصميم<input id="dName" maxlength="30" style="width:100%;padding:8px;border-radius:10px;border:2px solid #ead8f5;font:inherit" value="${esc(theme?theme.n.split('—')[0].trim():'تصميم الزبونة')}"></label><button class="main" id="dOk" style="width:100%;margin-top:10px">حفظ في تصاميمي</button>`);
+ document.getElementById('dOk').onclick=()=>{my.unshift({id:Date.now().toString(36),title:document.getElementById('dName').value.trim()||'تصميم',st:{...d},occ:theme?theme.n:'',score:lastScore,ts:Date.now()});
+  if(!LS.set('jw_users',users)){my.shift();return popup('<p>تعذّر الحفظ: ذاكرة المتصفح ممتلئة أو مغلقة.</p>');}sfx.win&&sfx.win();popup('<h2>✅ تم الحفظ!</h2><p>تجدينه في 📁 تصاميمي، ومن هناك تقدرين تعرضينه في 🛍️ المتجر.</p>');};
+};
+function showMine(){
+ const my=users[me].designs,shop=LS.get('jw_shop',[]);
+ popup(`<h2>📁 تصاميمي (${my.length})</h2>${my.length?'':'<p>لا توجد تصاميم بعد. صمّمي إطلالة واضغطي 💾 حفظ التصميم.</p>'}<div class="gal">${my.map((x,i)=>{const inShop=shop.some(s=>s.id==x.id);return `<div class="gi">${thumb(x.st)}<b>${esc(x.title)}</b><br><button data-a="wear" data-i="${i}">👗 ارتديه</button><button data-a="share" data-i="${i}">${inShop?'🛍️ في المتجر ✓':'🛍️ اعرضيه'}</button><button data-a="del" data-i="${i}">🗑️</button></div>`}).join('')}</div>`,true);
+ document.querySelectorAll('#res .gi button').forEach(b=>b.onclick=()=>{const x=my[+b.dataset.i];
+  if(b.dataset.a=='wear'){Object.assign(d,x.st);buildPanel();render(true);closePop();}
+  if(b.dataset.a=='share'){let sh=LS.get('jw_shop',[]);if(sh.some(s=>s.id==x.id))sh=sh.filter(s=>s.id!=x.id);else sh.unshift({id:x.id,by:me,name:users[me].name,title:x.title,st:x.st,likes:[],ts:Date.now()});LS.set('jw_shop',sh);showMine();}
+  if(b.dataset.a=='del'){if(!confirm('حذف «'+x.title+'»؟'))return;my.splice(+b.dataset.i,1);LS.set('jw_users',users);LS.set('jw_shop',LS.get('jw_shop',[]).filter(s=>s.id!=x.id));showMine();}
+ });
+}
+document.getElementById('bMine').onclick=showMine;
+function showShop(sort){
+ sort=sort||'new';let sh=LS.get('jw_shop',[]).filter(s=>users[s.by]);
+ sh.sort((a,b)=>sort=='top'?b.likes.length-a.likes.length:b.ts-a.ts);
+ popup(`<h2>🛍️ متجر دار الجوهرة</h2><div class="ltabs"><button data-s="new" class="${sort=='new'?'on':''}">الأحدث</button><button data-s="top" class="${sort=='top'?'on':''}">الأكثر إعجابًا</button></div>${sh.length?'':'<p>المتجر فارغ. اعرضي أول تصميم من 📁 تصاميمي!</p>'}<div class="gal">${sh.map((x,i)=>`<div class="gi">${thumb(x.st)}<b>${esc(x.title)}</b><br><small>بتصميم ${esc(x.name)}</small><br><button data-a="like" data-i="${i}">${x.likes.includes(me)?'❤️':'🤍'} ${x.likes.length}</button><button data-a="try" data-i="${i}">👗 جرّبيه</button></div>`).join('')}</div>`,true);
+ document.querySelectorAll('#res .ltabs button').forEach(b=>b.onclick=()=>showShop(b.dataset.s));
+ document.querySelectorAll('#res .gi button').forEach(b=>b.onclick=()=>{const x=sh[+b.dataset.i];
+  if(b.dataset.a=='try'){Object.assign(d,x.st);buildPanel();render(true);closePop();}
+  if(b.dataset.a=='like'){if(x.by==me)return alert('لا يمكنكِ الإعجاب بتصميمكِ 😊');const all=LS.get('jw_shop',[]),y=all.find(s=>s.id==x.id);y.likes=y.likes.includes(me)?y.likes.filter(v=>v!=me):[...y.likes,me];LS.set('jw_shop',all);showShop(sort);}
+ });
+}
+document.getElementById('bShop').onclick=()=>showShop();
+buildPanel();render();document.getElementById('iUser').value=LS.get('jw_last','');if(!Object.keys(users).length)setLMode('new');else setLMode('in');
+</script>
+</body>
+</html>
