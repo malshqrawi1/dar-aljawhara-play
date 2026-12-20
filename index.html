@@ -605,17 +605,18 @@ const LONGB='M121,60 Q118,25 150,25 Q182,25 179,60 L187,202 Q150,213 113,202Z';
 const WAVYB='M121,59 C114,38 132,22 150,24 C171,21 187,40 180,61 C183,76 195,94 187,112 C180,130 196,143 189,162 C187,177 183,185 191,193 C171,210 154,198 148,191 C134,207 116,206 107,191 C125,176 106,161 113,141 C125,119 103,101 115,79Z';
 function braid(color,side,style){
  const long=style==='side';
- const y0=78,height=long?119:92,start=long?171:172;
- const edge=shade(color,-.5),shadow=shade(color,-.24),light=shade(color,.34);
- const center=t=>start+(long?19:9)*Math.sin(Math.PI*t*.62)-6*t;
- const widths=t=>7.7-3.9*t;
+ const left=side==='left';
+ const y0=68,height=long?125:left?96:102,start=long?175:left?174:175;
+ const edge=shade(color,-.28),shadow=shade(color,-.10),light=shade(color,.28);
+ const center=t=>start+(long?15:left?8:10)*Math.sin(Math.PI*t*.72)-4*t;
+ const widths=t=>6.6-3.4*t;
  const cross=(t,offset)=>`${(center(t)+widths(t)*offset).toFixed(2)},${(y0+t*height).toFixed(2)}`;
  const outer=Array.from({length:13},(_,i)=>cross(i/12,1)).join(' L');
  const inner=Array.from({length:13},(_,i)=>cross(1-i/12,-1)).join(' L');
  const segments=Array.from({length:long?12:10},(_,i)=>{
   const n=long?12:10,a=i/n,b=(i+.78)/n,t=(i+1)/n,flow=i%2?1:-1;
-  return `<path d="M${cross(a,flow)} Q${cross(a,.02)} ${cross(b,-flow)} Q${cross(t,-flow*.48)} ${cross(t,flow*.79)} Q${cross(b,flow*1.14)} ${cross(a,flow)}Z" fill="${i%2?color:shadow}" stroke="${edge}" stroke-width=".62"/>
-   <path d="M${cross(a+.13/n,flow*.82)} Q${cross(b,flow*.32)} ${cross(b,-flow*.47)}" fill="none" stroke="${light}" stroke-width=".9" opacity=".72" stroke-linecap="round"/>`;
+  return `<path d="M${cross(a,flow)} Q${cross(a,.02)} ${cross(b,-flow)} Q${cross(t,-flow*.55)} ${cross(t,flow*.83)} Q${cross(b,flow*1.02)} ${cross(a,flow)}Z" fill="${i%2?color:shadow}" stroke="${edge}" stroke-width=".48"/>
+   <path d="M${cross(a+.13/n,flow*.82)} Q${cross(b,flow*.32)} ${cross(b,-flow*.47)}" fill="none" stroke="${light}" stroke-width=".75" opacity=".57" stroke-linecap="round"/>`;
  }).join('');
  const x=center(1),y=y0+height;
  return `<g ${side==='left'?'transform="translate(300 0) scale(-1 1)"':''}>
@@ -641,7 +642,7 @@ function hairSVG(k,c,id){
    frontClip:''
   };
  }
- const dk=shade(c,-.35);let back='',front=CAPF,extra='';
+ const dk=shade(c,-.35);let back='',front=CAPF,extra='',plaits='';
  const ring=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}"/>`;
  switch(k){
   case'straight':back=`<path d="${LONGB}"/>`;front+=' '+STR;break;
@@ -653,12 +654,12 @@ function hairSVG(k,c,id){
   case'lowbun':back=`<path d="${CAPB}"/><ellipse cx="174" cy="92" rx="15" ry="14"/>`;break;
   case'sidebraid':
    back=`<path d="${CAPB}"/>`;
-   front='M121,69 C117,53 121,37 134,31 C148,22 165,28 174,38 C182,47 185,74 178,87 Q175,91 167,86 C172,64 165,53 154,44 C146,49 129,52 121,69Z';
-   extra=braid(c,'right','side');break;
+   front='M121,70 C117,53 121,37 134,31 C148,22 165,28 174,38 C186,51 183,68 183,78 Q185,91 188,95 C180,93 175,90 171,83 C168,77 173,65 168,57 Q162,48 153,44 C143,52 130,53 121,70Z';
+   plaits=braid(c,'right','side');break;
   case'twobraids':
    back='<path d="M120,69 C115,50 122,27 143,25 C162,20 183,33 183,58 L182,89 Q174,100 168,87 L166,72 H134 L132,87 Q126,100 118,89Z"/>';
-   front='M120,79 C116,59 121,37 135,30 Q149,23 164,31 C178,38 184,59 181,79 Q177,91 169,88 C172,70 169,57 151,45 C140,54 128,57 130,86 Q124,92 120,79Z';
-   extra=braid(c,'left','double')+braid(c,'right','double');break;
+   front='M118,96 C121,86 116,79 118,63 C118,47 124,34 137,29 Q151,23 165,32 C178,39 184,54 182,68 C181,78 183,88 186,95 C180,94 174,90 171,84 C168,79 174,68 170,59 Q164,48 151,44 C144,51 134,52 130,60 C125,68 131,77 129,83 C127,90 121,94 118,96Z';
+   plaits=braid(c,'left','double')+braid(c,'right','double');break;
   case'afro':back=`<circle cx="150" cy="58" r="52"/>`+curlsAt([[104,40],[112,18],[132,6],[158,4],[184,14],[198,36],[202,62],[196,86],[104,86],[98,62]],13);front='M118,80 Q108,38 132,26 Q150,18 168,26 Q192,38 182,80 Q178,52 150,47 Q122,52 118,80Z';break;
   case'curls':back=`<path d="${WAVYB}"/>`+curlsAt([[116,90],[112,120],[114,150],[116,180],[184,90],[188,120],[186,150],[184,180],[135,200],[150,204],[165,200]],10);front+=' '+STR;break;
   case'bangs':back=`<path d="${LONGB}"/>`;front='M124,76 Q120,31 150,30 Q180,31 176,76 L176,60 Q150,64 124,60Z '+STR;break;
@@ -677,7 +678,7 @@ function hairSVG(k,c,id){
  return{
   back:`<g class="hairg" fill="${c}"><clipPath id="${id}hb">${back}</clipPath><g stroke="${dk}" stroke-width="1.7" stroke-linejoin="round" paint-order="stroke">${back}</g><g fill="url(#${id}hairg)">${back}</g><g clip-path="url(#${id}hb)">${lines}<ellipse cx="140" cy="60" rx="10" ry="40" fill="#fff" opacity=".12"/></g></g>`,
   frontClip:`<clipPath id="${id}hf"><path d="${fp}"/></clipPath><g clip-path="url(#${id}hf)" class="hairg">${fl}<path d="M128,54 C134,43 142,38 151,36 M157,38 Q171,43 174,54" stroke="#fff" stroke-width="2.6" opacity=".29" stroke-linecap="round" fill="none"/></g>`,
-  front:`<g class="hairg"><path d="${front.split('<')[0]}" fill="${c}"/>${front.includes('<')?'<g fill="'+c+'">'+front.slice(front.indexOf('<'))+'</g>':''}<path d="${front.split('<')[0]}" fill="url(#${id}hairg)"/>${strands}${extra}</g>`
+  front:`<g class="hairg">${plaits}<path d="${front.split('<')[0]}" fill="${c}"/>${front.includes('<')?'<g fill="'+c+'">'+front.slice(front.indexOf('<'))+'</g>':''}<path d="${front.split('<')[0]}" fill="url(#${id}hairg)"/>${strands}${extra}</g>`
  };
 }
 // ----- الحذاء (القدم اليسرى ثم عكسها) -----
